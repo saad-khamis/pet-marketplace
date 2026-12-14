@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/admin-nav', { tab: tab, stats: stats }) %>
+
+    <div>
+      <h1 class="mb-1">المستخدمين</h1>
+      <p class="text-muted mb-3">أوقف حساب مؤقتاً، أو احذفه هو وكل إعلاناته نهائياً.</p>
+
+      <div class="row mb-3" style="gap:8px;flex-wrap:wrap">
+        <a href="/admin/users" class="btn <%= !role ? 'btn-primary' : 'btn-outline' %> btn-sm">الكل</a>
+        <a href="/admin/users?role=buyer"  class="btn <%= role === 'buyer'  ? 'btn-primary' : 'btn-outline' %> btn-sm">العملاء</a>
+        <a href="/admin/users?role=seller" class="btn <%= role === 'seller' ? 'btn-primary' : 'btn-outline' %> btn-sm">البائعين</a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3><%= items.length %> مستخدم</h3></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>المستخدم</th><th>النوع</th><th>التوثيق</th><th>المحافظة</th><th>التسجيل</th><th>الإجراءات</th></tr>
+            </thead>
+            <tbody>
+              <% items.forEach(u => { %>
+                <tr <%= u.is_banned ? 'style="background:var(--err-bg)"' : '' %>>
+                  <td>
+                    <div class="tbl-item">
+                      <span class="avatar"><%= (u.shop_name || u.full_name).charAt(0) %></span>
+                      <div>
+                        <b><%= u.shop_name || u.full_name %></b>
+                        <small><%= u.email %></small>
+                        <% if (u.is_banned) { %><small style="color:var(--err);font-weight:700">🚫 موقوف</small><% } %>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <% if (u.role === 'admin') { %><span class="badge badge-dark">مدير</span>
+                    <% } else if (u.role === 'seller') { %><span class="badge badge-brand">بائع</span>
+                    <% } else { %><span class="badge badge-muted">عميل</span><% } %>
+                  </td>
+                  <td>
+                    <% if (u.verification_status === 'approved') { %><span class="badge badge-ok">✓ موثّق</span>
+                    <% } else if (u.verification_status === 'pending') { %><span class="badge badge-warn">مستني</span>
+                    <% } else if (u.verification_status === 'rejected') { %><span class="badge badge-err">مرفوض</span>
+                    <% } else { %><span class="text-muted text-sm">—</span><% } %>
+                  </td>
+                  <td class="text-sm text-muted"><%= u.governorate || '—' %></td>
+                  <td class="text-sm text-muted"><%= new Date(u.created_at).toLocaleDateString('ar-EG') %></td>
+                  <td>
+                    <% if (u.role !== 'admin') { %>
+                      <div class="tbl-actions" style="gap:5px;flex-wrap:wrap">
+                        <form action="/admin/users/<%= u.id %>/ban" method="POST" style="display:inline"
+                              onsubmit="return confirm('<%= u.is_banned ? "تفعيل الحساب ده تاني؟" : "إيقاف الحساب ده؟ مش هيقدر يسجّل دخول." %>')">
+                          <% if (!u.is_banned) { %>
+                            <input type="hidden" name="reason" value="مخالفة شروط الموقع">
+                            <button class="btn btn-outline btn-sm">🚫 إيقاف</button>
+                          <% } else { %>
+                            <button class="btn btn-success btn-sm">✓ تفعيل</button>
+                          <% } %>
+                        </form>
+                        <form action="/admin/users/<%= u.id %>/delete" method="POST" style="display:inline"
+                              onsubmit="return confirm('حذف نهائي للحساب:\n\n<%= (u.shop_name || u.full_name).replace(/'/g, "") %>\n\nكل إعلاناته وصوره ورسايله هتتمسح. مش هينفع ترجّعه. متأكد؟')">
+                          <button class="btn btn-danger btn-sm">🗑 حذف</button>
+                        </form>
+                      </div>
+                    <% } else { %>
+                      <span class="text-muted text-xs">—</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice notice-warn mt-3">
+        <span class="ico">⚠️</span>
+        <span><b>الفرق بين الإيقاف والحذف:</b> الإيقاف بيمنعه من الدخول بس وبياناته بتفضل.
+        الحذف بيمسح الحساب وكل إعلاناته وصورهم نهائياً من السيرفر.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

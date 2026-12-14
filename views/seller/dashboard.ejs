@@ -1,0 +1,130 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/seller-nav', { tab: tab }) %>
+
+    <div>
+      <div class="row-between mb-3">
+        <h1>إعلاناتي</h1>
+        <a href="/seller/listings/new" class="btn btn-primary">+ أضف إعلان جديد</a>
+      </div>
+
+      <% if (user.verification_status !== 'approved') { %>
+        <div class="notice notice-warn">
+          <span class="ico">🪪</span>
+          <span>
+            <b>حسابك لسه مش موثّق.</b>
+            <% if (user.verification_status === 'pending') { %>
+              بياناتك تحت المراجعة دلوقتي — هنرد عليك خلال ٣٠ دقيقة لـ ٣ ساعات.
+            <% } else { %>
+              لازم ترفع صورة بطاقتك علشان تقدر تنشر إعلانات.
+              <a href="/seller/verify" style="font-weight:700;text-decoration:underline">وثّق حسابك دلوقتي ←</a>
+            <% } %>
+          </span>
+        </div>
+      <% } %>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="ico b3">✅</span>
+          <div><div class="num"><%= stats.active %></div><div class="lbl">إعلان منشور</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b4">⏳</span>
+          <div><div class="num"><%= stats.pending %></div><div class="lbl">تحت المراجعة</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b1">💰</span>
+          <div><div class="num"><%= stats.sold %></div><div class="lbl">تم بيعه</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b2">👁</span>
+          <div><div class="num"><%= stats.views %></div><div class="lbl">إجمالي المشاهدات</div></div>
+        </div>
+      </div>
+
+      <% if (listings.length) { %>
+        <div class="card">
+          <div class="card-head"><h3>كل إعلاناتي (<%= listings.length %>)</h3></div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>الإعلان</th><th>السعر</th><th>الحالة</th><th>مشاهدات</th><th>التاريخ</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% listings.forEach(l => { %>
+                  <tr>
+                    <td>
+                      <div class="tbl-item">
+                        <% if (l.photo_url) { %>
+                          <img src="<%= l.photo_url %>" class="tbl-thumb" alt="">
+                        <% } else { %>
+                          <div class="tbl-thumb" style="background:var(--line-2);display:grid;place-items:center"><%= l.cat_icon %></div>
+                        <% } %>
+                        <div>
+                          <b><%= l.title %></b>
+                          <small><%= l.cat_ar %><%= l.breed_ar ? ' · ' + l.breed_ar : '' %></small>
+                        </div>
+                      </div>
+                    </td>
+                    <td><b style="color:var(--brand)"><%= Number(l.price).toLocaleString('en-US') %> ج.م</b></td>
+                    <td>
+                      <% if (l.status === 'approved' && l.is_active) { %>
+                        <span class="badge badge-ok">منشور</span>
+                      <% } else if (l.status === 'approved' && !l.is_active) { %>
+                        <span class="badge badge-muted">مخفي</span>
+                      <% } else if (l.status === 'pending') { %>
+                        <span class="badge badge-warn">تحت المراجعة</span>
+                      <% } else if (l.status === 'rejected') { %>
+                        <span class="badge badge-err" title="<%= l.rejection_reason %>">مرفوض</span>
+                      <% } else { %>
+                        <span class="badge badge-info">تم البيع</span>
+                      <% } %>
+                    </td>
+                    <td class="text-muted"><%= l.views_count %></td>
+                    <td class="text-muted text-sm"><%= new Date(l.created_at).toLocaleDateString('ar-EG') %></td>
+                    <td>
+                      <div class="tbl-actions">
+                        <a href="/listing/<%= l.id %>" class="btn btn-outline btn-sm">عرض</a>
+                        <% if (l.status === 'approved') { %>
+                          <form action="/seller/listings/<%= l.id %>/toggle" method="POST" style="display:inline">
+                            <button class="btn btn-ghost btn-sm"><%= l.is_active ? 'إخفاء' : 'إظهار' %></button>
+                          </form>
+                          <form action="/seller/listings/<%= l.id %>/sold" method="POST" style="display:inline"
+                                onsubmit="return confirm('متأكد إن الحيوان ده اتباع؟')">
+                            <button class="btn btn-success btn-sm">تم البيع</button>
+                          </form>
+                        <% } %>
+                        <form action="/seller/listings/<%= l.id %>/delete" method="POST" style="display:inline"
+                              onsubmit="return confirm('متأكد إنك عايز تحذف الإعلان ده نهائياً؟')">
+                          <button class="btn btn-danger btn-sm">حذف</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                  <% if (l.status === 'rejected' && l.rejection_reason) { %>
+                    <tr><td colspan="6" style="background:var(--err-bg);font-size:.83rem;color:#991B1B;padding:9px 15px">
+                      ❌ <b>سبب الرفض:</b> <%= l.rejection_reason %>
+                    </td></tr>
+                  <% } %>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="card empty">
+          <div class="ico">📋</div>
+          <h3>لسه مضفتش أي إعلان</h3>
+          <p>ابدأ انشر أول إعلان ليك ووصل لآلاف المشترين في كل مصر.</p>
+          <a href="/seller/listings/new" class="btn btn-primary btn-lg">+ أضف أول إعلان</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

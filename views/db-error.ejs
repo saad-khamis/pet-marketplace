@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | سوق الحيوانات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background:var(--canvas)">
+
+<div class="wrap" style="padding-block:60px">
+  <div style="max-width:640px;margin-inline:auto">
+
+    <div class="center mb-3">
+      <div style="font-size:3.6rem;margin-bottom:10px">🔌</div>
+      <h1 style="font-size:1.75rem;margin-bottom:8px">
+        <%= reason === 'connection' ? 'الداتابيز مش شغالة' : 'الداتابيز لسه مش متظبطة' %>
+      </h1>
+      <p class="text-muted">
+        <%= reason === 'connection'
+            ? 'الموقع شغال، بس مش لاقي سيرفر MySQL.'
+            : 'الاتصال تمام، بس الجداول لسه مش متعملة.' %>
+      </p>
+    </div>
+
+    <div class="card card-pad">
+      <% if (reason === 'connection') { %>
+        <h3 class="mb-2">اعمل كده علشان تحلها:</h3>
+        <ol style="padding-inline-start:20px;line-height:2.2;color:var(--ink-2)">
+          <li>افتح <b>XAMPP Control Panel</b></li>
+          <li>دوس <b>Start</b> جنب <b>MySQL</b> لحد ما يبقى أخضر</li>
+          <li>اعمل <b>Refresh</b> للصفحة دي</li>
+        </ol>
+
+        <div class="notice notice-warn mt-3">
+          <span class="ico">ℹ️</span>
+          <span>
+            لو MySQL رفض يشتغل، غالباً في برنامج تاني ماسك <b>port 3306</b>
+            (زي SQL Server أو نسخة MySQL تانية). اقفله وجرّب تاني.
+          </span>
+        </div>
+
+        <div class="notice notice-info mb-0">
+          <span class="ico">🔍</span>
+          <span>الموقع بيحاول يوصل لـ <code dir="ltr"><%= detail %></code></span>
+        </div>
+
+      <% } else { %>
+        <h3 class="mb-2">اعمل كده علشان تحلها:</h3>
+        <ol style="padding-inline-start:20px;line-height:2.2;color:var(--ink-2)">
+          <li>تأكد إن <b>MySQL</b> شغال في XAMPP</li>
+          <li>افتح CMD في فولدر المشروع واكتب:
+            <div style="background:var(--ink);color:#E2E8F0;padding:12px 16px;border-radius:8px;margin-top:8px;font-family:monospace" dir="ltr">npm run setup</div>
+          </li>
+          <li>اعمل <b>Refresh</b> للصفحة دي</li>
+        </ol>
+        <div class="notice notice-info mb-0 mt-3">
+          <span class="ico">🔍</span>
+          <span>كود الخطأ: <code dir="ltr"><%= detail %></code></span>
+        </div>
+      <% } %>
+
+      <div class="divider"></div>
+      <button onclick="location.reload()" class="btn btn-primary btn-lg btn-block">جرّب تاني 🔄</button>
+    </div>
+
+    <p class="center text-muted text-sm mt-3">
+      الموقع نفسه شغال تمام — دي مشكلة في الاتصال بالداتابيز بس.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

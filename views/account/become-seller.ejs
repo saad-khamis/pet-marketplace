@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-head">
+      <div class="ico">🏪</div>
+      <h1>ابدأ البيع على الموقع</h1>
+      <p>حوّل حسابك لحساب بائع وابدأ تنشر إعلاناتك</p>
+    </div>
+    <form action="/become-seller" method="POST" class="card card-pad">
+      <div class="field">
+        <label class="label" for="shop_name">اسم المحل / اسم الشهرة <span class="req">*</span></label>
+        <input type="text" class="input <%= errors.shop_name ? 'err' : '' %>" id="shop_name" name="shop_name"
+               value="<%= old.shop_name || '' %>" placeholder="مثال: بيت الحيوانات — كوم حمادة" required>
+        <% if (errors.shop_name) { %><div class="field-err"><%= errors.shop_name %></div><% } %>
+        <div class="hint">ده الاسم اللي هيشوفه المشترين على إعلاناتك. اسمك الحقيقي مش هيظهر لحد.</div>
+      </div>
+      <div class="notice notice-info">
+        <span class="ico">🪪</span>
+        <span>بعد كده هنطلب منك ترفع صورة بطاقتك (وش وضهر) علشان نوثّق حسابك. مش هتقدر تنشر إعلانات قبل التوثيق.</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">حوّلني لبائع</button>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

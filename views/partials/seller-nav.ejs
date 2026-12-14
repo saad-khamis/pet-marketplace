@@ -1,0 +1,25 @@
+<aside class="dash-nav">
+  <div class="who">
+    <span class="avatar lg"><%= (user.shop_name || user.full_name).trim().charAt(0) %></span>
+    <div>
+      <b><%= user.shop_name %></b>
+      <small>
+        <% if (user.verification_status === 'approved') { %>
+          <span style="color:var(--ok)">✓ موثّق</span>
+        <% } else if (user.verification_status === 'pending') { %>
+          <span style="color:var(--warn)">⏳ تحت المراجعة</span>
+        <% } else { %>
+          <span style="color:var(--err)">✕ غير موثّق</span>
+        <% } %>
+      </small>
+    </div>
+  </div>
+  <ul>
+    <li><a href="/seller" class="<%= tab === 'listings' ? 'active' : '' %>">📋 إعلاناتي</a></li>
+    <li><a href="/seller/listings/new" class="<%= tab === 'new' ? 'active' : '' %>">➕ أضف إعلان</a></li>
+    <li><a href="/messages" class="<%= tab === 'messages' ? 'active' : '' %>">💬 الرسائل</a></li>
+    <li><a href="/seller/sales" class="<%= tab === 'sales' ? 'active' : '' %>">💰 مبيعاتي</a></li>
+    <li><a href="/seller/verify" class="<%= tab === 'verify' ? 'active' : '' %>">🪪 التوثيق</a></li>
+    <li><a href="/account" class="<%= tab === 'account' ? 'active' : '' %>">⚙️ إعدادات الحساب</a></li>
+  </ul>
+</aside>

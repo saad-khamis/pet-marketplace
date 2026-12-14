@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/seller-nav', { tab: tab }) %>
+    <div>
+      <h1 class="mb-3">💰 مبيعاتي</h1>
+      <div class="stat-grid">
+        <div class="stat"><span class="ico b3">✅</span>
+          <div><div class="num"><%= stats.sold %></div><div class="lbl">حيوان اتباع</div></div></div>
+        <div class="stat"><span class="ico b1">📋</span>
+          <div><div class="num"><%= stats.active %></div><div class="lbl">إعلان شغّال</div></div></div>
+        <div class="stat"><span class="ico b2">👁</span>
+          <div><div class="num"><%= stats.views %></div><div class="lbl">مشاهدة</div></div></div>
+      </div>
+      <% if (sold.length) { %>
+        <div class="card">
+          <div class="card-head"><h3>الحيوانات اللي اتباعت</h3></div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>الإعلان</th><th>السعر</th><th>تاريخ البيع</th></tr></thead>
+              <tbody>
+                <% sold.forEach(l => { %>
+                  <tr>
+                    <td><div class="tbl-item">
+                      <% if (l.photo_url) { %><img src="<%= l.photo_url %>" class="tbl-thumb" alt=""><% } %>
+                      <div><b><%= l.title %></b><small><%= l.cat_ar %></small></div>
+                    </div></td>
+                    <td><b style="color:var(--ok)"><%= Number(l.price).toLocaleString('en-US') %> ج.م</b></td>
+                    <td class="text-muted text-sm"><%= l.sold_at ? new Date(l.sold_at).toLocaleDateString('ar-EG') : '—' %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="card empty">
+          <div class="ico">💰</div><h3>لسه مبعتش حاجة</h3>
+          <p>أول ما تبيع حيوان، هيظهر هنا.</p>
+          <a href="/seller/listings/new" class="btn btn-primary">أضف إعلان</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/admin-nav', { tab: tab, stats: stats }) %>
+
+    <div>
+      <h1 class="mb-3">نظرة عامة</h1>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="ico b2">👥</span>
+          <div><div class="num"><%= stats.users %></div><div class="lbl">مستخدم مسجّل</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b1">🏪</span>
+          <div><div class="num"><%= stats.sellers %></div><div class="lbl">بائع</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b3">📋</span>
+          <div><div class="num"><%= stats.listings %></div><div class="lbl">إجمالي الإعلانات</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b4">⏳</span>
+          <div><div class="num"><%= stats.pending %></div><div class="lbl">في انتظار المراجعة</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b4">🪪</span>
+          <div><div class="num"><%= stats.verifs %></div><div class="lbl">توثيق معلّق</div></div>
+        </div>
+        <div class="stat">
+          <span class="ico b1">💰</span>
+          <div><div class="num"><%= stats.open_tx %></div><div class="lbl">معاملة مفتوحة</div></div>
+        </div>
+      </div>
+
+      <% if (stats.pending > 0 || stats.verifs > 0) { %>
+        <div class="notice notice-warn">
+          <span class="ico">🔔</span>
+          <span>
+            <b>عندك شغل مستني:</b>
+            <% if (stats.pending > 0) { %><%= stats.pending %> إعلان محتاج مراجعة<% } %>
+            <% if (stats.pending > 0 && stats.verifs > 0) { %> · <% } %>
+            <% if (stats.verifs > 0) { %><%= stats.verifs %> بائع محتاج توثيق<% } %>
+          </span>
+        </div>
+      <% } %>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>آخر الإعلانات المستنية مراجعة</h3>
+          <a href="/admin/listings" class="link-more">شوف الكل ←</a>
+        </div>
+        <% if (recent.length) { %>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>الإعلان</th><th>البائع</th><th>السعر</th><th>التاريخ</th><th></th></tr></thead>
+              <tbody>
+                <% recent.forEach(l => { %>
+                  <tr>
+                    <td>
+                      <div class="tbl-item">
+                        <% if (l.photo_url) { %><img src="<%= l.photo_url %>" class="tbl-thumb" alt=""><% } %>
+                        <div><b><%= l.title %></b><small><%= l.cat_ar %></small></div>
+                      </div>
+                    </td>
+                    <td class="text-sm"><%= l.shop_name %></td>
+                    <td><b style="color:var(--brand)"><%= Number(l.price).toLocaleString('en-US') %> ج.م</b></td>
+                    <td class="text-muted text-sm"><%= new Date(l.created_at).toLocaleDateString('ar-EG') %></td>
+                    <td><a href="/admin/listings/<%= l.id %>" class="btn btn-primary btn-sm">راجع</a></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="empty" style="padding:40px 20px">
+            <div class="ico">✅</div>
+            <h3>مفيش حاجة مستنية</h3>
+            <p>كل الإعلانات اتراجعت.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

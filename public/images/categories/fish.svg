@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0077B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00B4D8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)" rx="20"/>
+  <!-- Bubbles -->
+  <g fill="rgba(255,255,255,0.08)">
+    <circle cx="150" cy="100" r="15"/><circle cx="170" cy="70" r="8"/><circle cx="140" cy="60" r="5"/>
+    <circle cx="1050" cy="120" r="12"/><circle cx="1070" cy="90" r="7"/><circle cx="1040" cy="80" r="4"/>
+    <circle cx="300" cy="320" r="10"/><circle cx="310" cy="295" r="6"/>
+    <circle cx="900" cy="300" r="13"/><circle cx="920" cy="275" r="7"/><circle cx="895" cy="265" r="4"/>
+  </g>
+  <!-- Fish silhouettes -->
+  <g fill="rgba(255,255,255,0.12)">
+    <!-- Big fish -->
+    <ellipse cx="250" cy="200" rx="70" ry="35"/>
+    <polygon points="320,200 365,170 365,230"/>
+    <circle cx="210" cy="192" r="6" fill="rgba(255,255,255,0.06)"/>
+    <!-- Medium fish -->
+    <ellipse cx="900" cy="250" rx="50" ry="25"/>
+    <polygon points="950,250 985,228 985,272"/>
+    <circle cx="870" cy="244" r="4.5" fill="rgba(255,255,255,0.06)"/>
+    <!-- Small fish school -->
+    <ellipse cx="800" cy="100" rx="22" ry="11"/><polygon points="822,100 840,90 840,110"/>
+    <ellipse cx="850" cy="120" rx="22" ry="11"/><polygon points="872,120 890,110 890,130"/>
+    <ellipse cx="820" cy="140" rx="22" ry="11"/><polygon points="842,140 860,130 860,150"/>
+  </g>
+  <!-- Seaweed -->
+  <g stroke="rgba(255,255,255,0.08)" fill="none" stroke-width="4">
+    <path d="M100,400 Q110,340 95,300 Q80,260 100,220"/>
+    <path d="M130,400 Q140,350 125,310 Q110,270 130,240"/>
+    <path d="M1100,400 Q1110,350 1095,310 Q1080,280 1100,250"/>
+    <path d="M1130,400 Q1120,360 1135,320 Q1150,290 1130,260"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white" opacity="0.95">🐟</text>
+  <text x="600" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="white" opacity="0.9">أسماك</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="white" opacity="0.7">Fish</text>
+</svg>

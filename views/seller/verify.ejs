@@ -1,0 +1,113 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/seller-nav', { tab: 'verify' }) %>
+
+    <div>
+      <h1 class="mb-1">توثيق الحساب</h1>
+      <p class="text-muted mb-3">علشان أمان الموقع، لازم نتأكد إن البائع شخص حقيقي قبل ما ينشر إعلانات.</p>
+
+      <% if (me.verification_status === 'approved') { %>
+        <div class="card card-pad center">
+          <div style="font-size:3.4rem;margin-bottom:12px">✅</div>
+          <h2 class="mb-1">حسابك موثّق!</h2>
+          <p class="text-muted mb-3">تقدر دلوقتي تنشر إعلاناتك على الموقع.</p>
+          <a href="/seller/listings/new" class="btn btn-primary btn-lg">+ أضف إعلان جديد</a>
+        </div>
+
+      <% } else if (me.verification_status === 'pending') { %>
+        <div class="card card-pad center">
+          <div style="font-size:3.4rem;margin-bottom:12px">⏳</div>
+          <h2 class="mb-1">بياناتك تحت المراجعة</h2>
+          <p class="text-muted mb-3">
+            استلمنا صور بطاقتك وبنراجعها دلوقتي.<br>
+            عادةً بنرد خلال <b>٣٠ دقيقة لـ ٣ ساعات</b>.
+          </p>
+          <a href="/seller" class="btn btn-outline">ارجع للوحة التحكم</a>
+        </div>
+
+      <% } else { %>
+
+        <% if (me.verification_status === 'rejected') { %>
+          <div class="notice notice-err">
+            <span class="ico">❌</span>
+            <span><b>التوثيق اترفض.</b> السبب: <%= me.rejection_note || 'صور البطاقة غير واضحة' %>
+            <br>ارفع صور أوضح وجرّب تاني.</span>
+          </div>
+        <% } %>
+
+        <div class="notice notice-info">
+          <span class="ico">🔒</span>
+          <span>
+            <b>بياناتك في أمان.</b> صور بطاقتك بتتشاف من إدارة الموقع بس، ومش بتظهر لأي مستخدم تاني أبداً.
+            اسمك الحقيقي كمان مش بيظهر — المشترين بيشوفوا اسم محلك بس (<b><%= me.shop_name %></b>).
+          </span>
+        </div>
+
+        <form action="/seller/verify" method="POST" enctype="multipart/form-data" class="card card-pad">
+          <h3 class="mb-2">ارفع صور بطاقتك الشخصية</h3>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">وش البطاقة <span class="req">*</span></label>
+              <label class="upload" for="id_front">
+                <div class="ico">🪪</div>
+                <b>صورة وش البطاقة</b>
+                <small>لازم الاسم والرقم القومي يكونوا واضحين</small>
+                <input type="file" id="id_front" name="id_front" accept="image/jpeg,image/png,image/webp" required>
+              </label>
+              <div class="preview-grid" id="pvFront"></div>
+            </div>
+
+            <div class="field">
+              <label class="label">ضهر البطاقة <span class="req">*</span></label>
+              <label class="upload" for="id_back">
+                <div class="ico">🪪</div>
+                <b>صورة ضهر البطاقة</b>
+                <small>لازم تكون واضحة من غير ما تكون مقصوصة</small>
+                <input type="file" id="id_back" name="id_back" accept="image/jpeg,image/png,image/webp" required>
+              </label>
+              <div class="preview-grid" id="pvBack"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h4 class="mb-2">شروط الصور:</h4>
+          <ul class="safety-list mb-3">
+            <li><span class="ico">✓</span><span>الصورة واضحة ومش ضبابية</span></li>
+            <li><span class="ico">✓</span><span>البطاقة كاملة في الصورة من غير ما تكون مقصوصة</span></li>
+            <li><span class="ico">✓</span><span>الاسم اللي في البطاقة لازم يطابق الاسم المسجّل عندنا: <b><%= me.full_name %></b></span></li>
+            <li><span class="ico">✓</span><span>الرقم القومي اللي في البطاقة لازم يطابق اللي سجّلته</span></li>
+          </ul>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">ارسل للمراجعة</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+  function preview(inputId, boxId) {
+    const inp = document.getElementById(inputId);
+    const box = document.getElementById(boxId);
+    if (!inp) return;
+    inp.addEventListener('change', function () {
+      box.innerHTML = '';
+      if (!this.files[0]) return;
+      const div = document.createElement('div');
+      div.className = 'preview-item';
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(this.files[0]);
+      img.onload = () => URL.revokeObjectURL(img.src);
+      div.appendChild(img);
+      box.appendChild(div);
+    });
+  }
+  preview('id_front', 'pvFront');
+  preview('id_back', 'pvBack');
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,155 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <nav class="crumb">
+    <a href="/admin">لوحة التحكم</a><span class="sep">›</span>
+    <a href="/admin/listings">إدارة الإعلانات</a><span class="sep">›</span>
+    <span><%= listing.title %></span>
+  </nav>
+
+  <div class="detail-layout">
+    <div class="stack" style="gap:22px">
+
+      <div class="card">
+        <div class="card-head">
+          <h3>صور الإعلان (<%= photos.length %>)</h3>
+          <% if (photos.length < 3) { %><span class="badge badge-err">أقل من ٣ صور!</span><% } %>
+        </div>
+        <div class="card-body">
+          <% if (photos.length) { %>
+            <div class="preview-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+              <% photos.forEach(p => { %>
+                <a href="<%= p.photo_url %>" target="_blank" class="preview-item" style="aspect-ratio:4/3">
+                  <img src="<%= p.photo_url %>" alt="">
+                </a>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="text-muted">مفيش صور — ده مخالف لشروط النشر.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h2 class="mb-2"><%= listing.title %></h2>
+        <div class="spec-grid mb-3">
+          <div class="spec"><small>القسم</small><b><%= listing.cat_icon %> <%= listing.cat_ar %></b></div>
+          <div class="spec"><small>السلالة</small><b><%= listing.breed_ar || '—' %></b></div>
+          <div class="spec"><small>السعر</small><b style="color:var(--brand)"><%= Number(listing.price).toLocaleString('en-US') %> ج.م</b></div>
+          <div class="spec"><small>السن</small><b><%= listing.age_years %> سنة و <%= listing.age_months %> شهر</b></div>
+          <div class="spec"><small>النوع</small><b><%= listing.gender === 'male' ? 'ذكر' : listing.gender === 'female' ? 'أنثى' : 'غير محدد' %></b></div>
+          <div class="spec"><small>التطعيم</small><b><%= listing.vaccinated ? 'متطعّم' : 'مش متطعّم' %></b></div>
+          <div class="spec"><small>المكان</small><b><%= listing.governorate %><%= listing.city ? ' — ' + listing.city : '' %></b></div>
+          <div class="spec"><small>المشاهدات</small><b><%= listing.views_count %></b></div>
+        </div>
+
+        <% if (listing.description) { %>
+          <h4 class="mb-1">الوصف</h4>
+          <p style="white-space:pre-line;line-height:1.85;color:var(--ink-2)" class="mb-3"><%= listing.description %></p>
+        <% } %>
+        <% if (listing.medical_notes) { %>
+          <h4 class="mb-1">التاريخ الطبي</h4>
+          <p style="white-space:pre-line;line-height:1.85;color:var(--ink-2)"><%= listing.medical_notes %></p>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Decision panel -->
+    <aside class="buy-box">
+      <div class="card card-pad">
+        <h3 class="mb-2">بيانات البائع</h3>
+        <div class="seller-box" style="border-top:none;padding-top:0;margin-top:0">
+          <span class="avatar lg"><%= (seller.shop_name || 'ب').charAt(0) %></span>
+          <div class="info">
+            <b><%= seller.shop_name %></b>
+            <small><%= seller.full_name %></small>
+            <small>
+              <% if (seller.verification_status === 'approved') { %>
+                <span style="color:var(--ok)">✓ موثّق</span>
+              <% } else { %><span style="color:var(--err)">✕ غير موثّق</span><% } %>
+            </small>
+          </div>
+        </div>
+        <div class="text-sm text-muted">
+          📧 <%= seller.email %><br>
+          📍 <%= seller.governorate || '—' %><br>
+          📅 عضو من <%= new Date(seller.created_at).toLocaleDateString('ar-EG') %>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="mb-2">الحالة الحالية</h3>
+        <p class="mb-2">
+          <% if (listing.status === 'approved' && listing.is_active) { %><span class="badge badge-ok">منشور على الموقع</span>
+          <% } else if (listing.status === 'approved') { %><span class="badge badge-muted">مخفي</span>
+          <% } else if (listing.status === 'pending') { %><span class="badge badge-warn">مستني المراجعة</span>
+          <% } else if (listing.status === 'rejected') { %><span class="badge badge-err">مرفوض</span>
+          <% } else { %><span class="badge badge-info">تم البيع</span><% } %>
+        </p>
+        <% if (listing.rejection_reason) { %>
+          <div class="notice notice-err mb-2"><span class="ico">ℹ️</span>
+            <span>الملاحظة الحالية: <%= listing.rejection_reason %></span></div>
+        <% } %>
+
+        <div class="divider"></div>
+        <h3 class="mb-2">الإجراءات</h3>
+
+        <% if (listing.status === 'pending' || listing.status === 'rejected') { %>
+          <form action="/admin/listings/<%= listing.id %>" method="POST" class="mb-2">
+            <input type="hidden" name="action" value="approve">
+            <input type="hidden" name="back" value="/admin/listings/<%= listing.id %>">
+            <button class="btn btn-success btn-lg btn-block">✅ وافق وانشر</button>
+          </form>
+        <% } %>
+
+        <% if (listing.status === 'approved') { %>
+          <form action="/admin/listings/<%= listing.id %>" method="POST" class="mb-2">
+            <input type="hidden" name="action" value="<%= listing.is_active ? 'hide' : 'show' %>">
+            <input type="hidden" name="back" value="/admin/listings/<%= listing.id %>">
+            <button class="btn btn-outline btn-block">
+              <%= listing.is_active ? '🙈 إخفاء مؤقت من الموقع' : '👁 إظهار على الموقع' %>
+            </button>
+          </form>
+
+          <form action="/admin/listings/<%= listing.id %>" method="POST" class="mb-2">
+            <input type="hidden" name="action" value="unpublish">
+            <input type="hidden" name="back" value="/admin/listings/<%= listing.id %>">
+            <div class="field mb-1">
+              <input type="text" class="input" name="reason" placeholder="سبب السحب (هيوصل للبائع)">
+            </div>
+            <button class="btn btn-outline btn-block">↩ اسحب ورجّعه للمراجعة</button>
+          </form>
+        <% } %>
+
+        <% if (listing.status === 'pending') { %>
+          <form action="/admin/listings/<%= listing.id %>" method="POST" class="mb-2">
+            <input type="hidden" name="action" value="reject">
+            <input type="hidden" name="back" value="/admin/listings">
+            <div class="field mb-1">
+              <label class="label" for="reason">سبب الرفض</label>
+              <textarea class="textarea" id="reason" name="reason" style="min-height:80px"
+                        placeholder="مثال: الصور مش واضحة / السعر غير منطقي / الإعلان مخالف"></textarea>
+            </div>
+            <button class="btn btn-danger btn-block">❌ ارفض الإعلان</button>
+          </form>
+        <% } %>
+
+        <div class="divider"></div>
+
+        <form action="/admin/listings/<%= listing.id %>" method="POST"
+              onsubmit="return confirm('حذف نهائي للإعلان وكل صوره.\n\nمش هينفع ترجّعه. متأكد؟')">
+          <input type="hidden" name="action" value="delete">
+          <button class="btn btn-danger btn-block">🗑 احذف الإعلان نهائياً</button>
+        </form>
+        <div class="hint center mt-1">الحذف بيشيل الإعلان وصوره من السيرفر خالص</div>
+
+        <div class="divider"></div>
+        <a href="/listing/<%= listing.id %>" target="_blank" class="btn btn-ghost btn-block">
+          🔗 شوفه زي ما المشتري بيشوفه
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

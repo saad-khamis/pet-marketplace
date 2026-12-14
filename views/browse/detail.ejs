@@ -1,0 +1,168 @@
+<%- include('../partials/header') %>
+
+<%
+  const ageParts = [];
+  if (listing.age_years > 0) ageParts.push(listing.age_years + ' ' + (listing.age_years === 1 ? 'سنة' : listing.age_years === 2 ? 'سنتين' : 'سنين'));
+  if (listing.age_months > 0) ageParts.push(listing.age_months + ' ' + (listing.age_months === 1 ? 'شهر' : 'شهور'));
+  const ageText = ageParts.length ? ageParts.join(' و ') : 'غير محدد';
+  const genderText = listing.gender === 'male' ? '♂ ذكر' : listing.gender === 'female' ? '♀ أنثى' : 'غير محدد';
+%>
+
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="/">الرئيسية</a>
+    <span class="sep">›</span>
+    <a href="/browse?category=<%= listing.category_id %>"><%= listing.cat_ar %></a>
+    <span class="sep">›</span>
+    <span><%= listing.title %></span>
+  </nav>
+
+  <% if (listing.status === 'pending') { %>
+    <div class="notice notice-warn"><span class="ico">⏳</span>
+      <span>الإعلان ده تحت المراجعة لسه ومش ظاهر للناس. هيتم الرد خلال ٣٠ دقيقة لـ ٣ ساعات.</span></div>
+  <% } else if (listing.status === 'rejected') { %>
+    <div class="notice notice-err"><span class="ico">❌</span>
+      <span><b>الإعلان مرفوض.</b> السبب: <%= listing.rejection_reason || 'مخالف لشروط الموقع' %></span></div>
+  <% } else if (listing.status === 'sold') { %>
+    <div class="notice notice-ok"><span class="ico">✅</span>
+      <span>الحيوان ده اتباع. الإعلان هيتشال من الموقع قريب.</span></div>
+  <% } %>
+
+  <div class="detail-layout">
+
+    <!-- ============ LEFT: gallery + details ============ -->
+    <div class="stack" style="gap:24px">
+
+      <div class="gallery">
+        <div class="gallery-main">
+          <% if (photos.length) { %>
+            <img src="<%= photos[0].photo_url %>" alt="<%= listing.title %>" id="mainPhoto">
+          <% } else { %>
+            <div style="width:100%;height:100%;display:grid;place-items:center;font-size:4rem"><%= listing.cat_icon %></div>
+          <% } %>
+        </div>
+        <% if (photos.length > 1) { %>
+          <div class="gallery-thumbs">
+            <% photos.forEach((p, i) => { %>
+              <button type="button" class="<%= i === 0 ? 'on' : '' %>"
+                      onclick="document.getElementById('mainPhoto').src='<%= p.photo_url %>';
+                               document.querySelectorAll('.gallery-thumbs button').forEach(b=>b.classList.remove('on'));
+                               this.classList.add('on')">
+                <img src="<%= p.photo_url %>" alt="صورة <%= i + 1 %>">
+              </button>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="card card-pad">
+        <h1 style="font-size:1.55rem;margin-bottom:14px"><%= listing.title %></h1>
+
+        <div class="row" style="gap:16px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="text-sm text-muted">👁 <%= listing.views_count %> مشاهدة</span>
+          <span class="text-sm text-muted">📅 <%= new Date(listing.created_at).toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }) %></span>
+          <span class="text-sm text-muted">📍 <%= listing.governorate %><%= listing.city ? ' — ' + listing.city : '' %></span>
+        </div>
+
+        <div class="spec-grid mb-3">
+          <div class="spec"><small>القسم</small><b><%= listing.cat_icon %> <%= listing.cat_ar %></b></div>
+          <% if (listing.breed_ar) { %>
+            <div class="spec"><small>السلالة</small><b><%= listing.breed_ar %></b></div>
+          <% } %>
+          <div class="spec"><small>السن</small><b><%= ageText %></b></div>
+          <div class="spec"><small>النوع</small><b><%= genderText %></b></div>
+          <div class="spec"><small>التطعيمات</small><b><%= listing.vaccinated ? '✅ متطعّم' : '— مش متطعّم' %></b></div>
+        </div>
+
+        <% if (listing.description) { %>
+          <h3 class="mb-1">الوصف</h3>
+          <p style="white-space:pre-line;line-height:1.9;color:var(--ink-2)"><%= listing.description %></p>
+        <% } %>
+
+        <% if (listing.medical_notes) { %>
+          <div class="divider"></div>
+          <h3 class="mb-1">🏥 التاريخ الطبي</h3>
+          <p style="white-space:pre-line;line-height:1.9;color:var(--ink-2)"><%= listing.medical_notes %></p>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: buy box ============ -->
+    <aside class="buy-box">
+      <div class="card card-pad">
+        <div class="price-big">
+          <%= Number(listing.price).toLocaleString('en-US') %> <small>ج.م</small>
+        </div>
+
+        <div class="seller-box">
+          <span class="avatar lg"><%= (listing.shop_name || 'ب').trim().charAt(0) %></span>
+          <div class="info">
+            <b><%= listing.shop_name || 'بائع' %></b>
+            <div class="stars">
+              <% const full = Math.round(rating.avg); %>
+              <%= '★'.repeat(full) %><%= '☆'.repeat(5 - full) %>
+              <span class="text-muted text-xs">(<%= rating.total %>)</span>
+            </div>
+            <small>📍 <%= listing.governorate || 'مصر' %></small>
+          </div>
+        </div>
+
+        <% if (isOwner) { %>
+          <div class="notice notice-info mb-2"><span class="ico">ℹ️</span><span>ده إعلانك انت.</span></div>
+          <a href="/seller" class="btn btn-outline btn-block">إدارة إعلاناتي</a>
+
+        <% } else if (listing.status === 'sold') { %>
+          <button class="btn btn-outline btn-block" disabled>تم البيع</button>
+
+        <% } else if (!user) { %>
+          <a href="/login" class="btn btn-primary btn-lg btn-block mb-2">سجّل دخولك للتواصل</a>
+          <a href="/register" class="btn btn-outline btn-block">إنشاء حساب جديد</a>
+
+        <% } else { %>
+          <a href="/chat/<%= listing.id %>" class="btn btn-primary btn-lg btn-block mb-2">💬 تواصل مع البائع</a>
+          <a href="/chat/<%= listing.id %>" class="btn btn-accent btn-block mb-2">💰 ابعت عرض سعر</a>
+          <button type="button" class="btn btn-outline btn-block lcard-fav-btn <%= listing.is_favorited ? 'on' : '' %>"
+                  data-listing="<%= listing.id %>" onclick="toggleFav(event, this)">
+            ♥ <span><%= listing.is_favorited ? 'في المفضلة' : 'أضف للمفضلة' %></span>
+          </button>
+        <% } %>
+
+        <div class="divider"></div>
+
+        <h4 class="mb-1">🛡️ اشتري بأمان</h4>
+        <ul class="safety-list">
+          <li><span class="ico">✓</span><span>حوّل الفلوس للموقع مش للبائع</span></li>
+          <li><span class="ico">✓</span><span>البائع ده موثّق ببطاقته القومية</span></li>
+          <li><span class="ico">✓</span><span>الفلوس توصل للبائع بعد ما تستلم وتأكّد</span></li>
+          <li><span class="ico">✓</span><span>التواصل من جوه الموقع بس — من غير أرقام</span></li>
+        </ul>
+
+        <% if (user && !isOwner) { %>
+          <div class="divider"></div>
+          <a href="/contact?report=<%= listing.id %>" class="text-xs text-muted" style="display:block;text-align:center">
+            🚩 بلّغ عن الإعلان ده
+          </a>
+        <% } %>
+      </div>
+    </aside>
+
+  </div>
+
+  <% if (similar && similar.length) { %>
+    <section class="section mt-4">
+      <div class="section-head">
+        <h2>إعلانات مشابهة</h2>
+        <a href="/browse?category=<%= listing.category_id %>" class="link-more">شوف الكل ←</a>
+      </div>
+      <div class="listing-grid">
+        <% similar.forEach(item => { %>
+          <%- include('../partials/listing-card', { item: item, user: user }) %>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+
+</div>
+
+<%- include('../partials/footer') %>

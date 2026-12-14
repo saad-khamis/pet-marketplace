@@ -1,0 +1,170 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="/">الرئيسية</a>
+    <span class="sep">›</span>
+    <a href="/browse">تصفّح الحيوانات</a>
+    <% if (activeCategory) { %>
+      <span class="sep">›</span><span><%= activeCategory.name_ar %></span>
+    <% } %>
+  </nav>
+
+  <div class="browse-layout">
+
+    <!-- ============ FILTERS ============ -->
+    <aside class="filters" id="filtersPanel">
+      <form method="GET" action="/browse" id="filterForm">
+        <% if (filters.q) { %><input type="hidden" name="q" value="<%= filters.q %>"><% } %>
+        <input type="hidden" name="sort" value="<%= filters.sort %>">
+
+        <div class="filters-head">
+          <b>🔎 فلترة النتائج</b>
+          <a href="/browse">مسح الكل</a>
+        </div>
+
+        <div class="fgroup">
+          <b>القسم</b>
+          <label class="opt">
+            <input type="radio" name="category" value="" <%= !filters.category ? 'checked' : '' %> onchange="this.form.submit()">
+            <span>كل الأقسام</span>
+          </label>
+          <% categories.forEach(c => { %>
+            <label class="opt">
+              <input type="radio" name="category" value="<%= c.id %>"
+                     <%= String(filters.category) === String(c.id) ? 'checked' : '' %>
+                     onchange="this.form.submit()">
+              <span><%= c.icon %> <%= c.name_ar %></span>
+              <span class="n"><%= c.listing_count %></span>
+            </label>
+          <% }) %>
+        </div>
+
+        <% if (breeds && breeds.length) { %>
+        <div class="fgroup">
+          <b>السلالة</b>
+          <select class="select" name="breed" onchange="this.form.submit()">
+            <option value="">كل السلالات</option>
+            <% breeds.forEach(b => { %>
+              <option value="<%= b.id %>" <%= String(filters.breed) === String(b.id) ? 'selected' : '' %>>
+                <%= b.name_ar %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <% } %>
+
+        <div class="fgroup">
+          <b>السعر (ج.م)</b>
+          <div class="price-row">
+            <input type="number" class="input" name="min" placeholder="من" min="0" value="<%= query.min || '' %>">
+            <span>—</span>
+            <input type="number" class="input" name="max" placeholder="إلى" min="0" value="<%= query.max || '' %>">
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm btn-block mt-2">طبّق السعر</button>
+        </div>
+
+        <div class="fgroup">
+          <b>النوع</b>
+          <label class="opt">
+            <input type="radio" name="gender" value="" <%= !filters.gender ? 'checked' : '' %> onchange="this.form.submit()">
+            <span>الكل</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="gender" value="male" <%= filters.gender === 'male' ? 'checked' : '' %> onchange="this.form.submit()">
+            <span>♂ ذكر</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="gender" value="female" <%= filters.gender === 'female' ? 'checked' : '' %> onchange="this.form.submit()">
+            <span>♀ أنثى</span>
+          </label>
+        </div>
+
+        <div class="fgroup">
+          <b>المحافظة</b>
+          <select class="select" name="governorate" onchange="this.form.submit()">
+            <option value="">كل المحافظات</option>
+            <% governorates.forEach(g => { %>
+              <option value="<%= g %>" <%= filters.governorate === g ? 'selected' : '' %>><%= g %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="fgroup">
+          <label class="opt">
+            <input type="checkbox" name="vaccinated" value="1" <%= filters.vaccinated ? 'checked' : '' %> onchange="this.form.submit()">
+            <span>💉 متطعّم بس</span>
+          </label>
+        </div>
+
+        <div class="fgroup">
+          <button type="button" class="btn btn-dark btn-block" onclick="document.getElementById('filtersPanel').classList.remove('open')">
+            عرض النتائج
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ============ RESULTS ============ -->
+    <div>
+      <div class="results-head">
+        <div>
+          <h1><%= activeCategory ? activeCategory.name_ar : (filters.q ? `نتائج البحث عن "${filters.q}"` : 'كل الحيوانات') %></h1>
+          <span class="count"><%= result.total %> إعلان متاح</span>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-sm filters-toggle"
+                  onclick="document.getElementById('filtersPanel').classList.add('open')">
+            🔎 فلترة
+          </button>
+          <div class="sort-box">
+            <span class="text-sm text-muted">ترتيب:</span>
+            <select class="select" onchange="window.location.href=this.value">
+              <% const base = '/browse?' + new URLSearchParams(Object.fromEntries(Object.entries(query).filter(([k]) => k !== 'sort' && k !== 'page'))).toString(); %>
+              <option value="<%= base %>&sort=newest"     <%= filters.sort === 'newest'     ? 'selected' : '' %>>الأحدث</option>
+              <option value="<%= base %>&sort=price_asc"  <%= filters.sort === 'price_asc'  ? 'selected' : '' %>>الأقل سعراً</option>
+              <option value="<%= base %>&sort=price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>الأعلى سعراً</option>
+              <option value="<%= base %>&sort=popular"    <%= filters.sort === 'popular'    ? 'selected' : '' %>>الأكثر مشاهدة</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <% if (result.rows.length) { %>
+        <div class="listing-grid cols-3">
+          <% result.rows.forEach(item => { %>
+            <%- include('../partials/listing-card', { item: item, user: user }) %>
+          <% }) %>
+        </div>
+
+        <% if (result.pages > 1) { %>
+          <nav class="pagination">
+            <% const qs = p => { const o = { ...query, page: p }; return '/browse?' + new URLSearchParams(o).toString(); }; %>
+            <a href="<%= qs(result.page - 1) %>" class="<%= result.page <= 1 ? 'off' : '' %>">‹ السابق</a>
+            <% for (let p = Math.max(1, result.page - 2); p <= Math.min(result.pages, result.page + 2); p++) { %>
+              <% if (p === result.page) { %>
+                <span class="on"><%= p %></span>
+              <% } else { %>
+                <a href="<%= qs(p) %>"><%= p %></a>
+              <% } %>
+            <% } %>
+            <a href="<%= qs(result.page + 1) %>" class="<%= result.page >= result.pages ? 'off' : '' %>">التالي ›</a>
+          </nav>
+        <% } %>
+
+      <% } else { %>
+        <div class="card empty">
+          <div class="ico">🔍</div>
+          <h3>مفيش نتائج مطابقة</h3>
+          <p>جرّب تغيّر الفلاتر أو تدوّر بكلمة تانية.</p>
+          <a href="/browse" class="btn btn-primary">شوف كل الإعلانات</a>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,58 @@
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-mark">🐾</div>
+        <h4>سوق الحيوانات</h4>
+        <p>أكبر منصة لبيع وشراء الحيوانات الأليفة في مصر. بنربط البائع بالمشتري بأمان، والفلوس بتفضل عندنا لحد ما توصلك الحيوان بالسلامة.</p>
+      </div>
+
+      <div>
+        <h4>الأقسام</h4>
+        <ul>
+          <% (typeof navCategories !== 'undefined' ? navCategories : []).forEach(c => { %>
+            <li><a href="/browse?category=<%= c.id %>"><%= c.name_ar %></a></li>
+          <% }) %>
+          <li><a href="/accessories">مستلزمات الحيوانات</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="/how-it-works">إزاي الموقع شغال؟</a></li>
+          <li><a href="/safety">نصائح الأمان</a></li>
+          <li><a href="/become-seller">ابدأ البيع معانا</a></li>
+          <li><a href="/contact">تواصل معانا</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>مشروع جامعي</h4>
+        <ul>
+          <li><a href="#">جامعة الابتكار</a></li>
+          <li><a href="#">Software &amp; Web Development</a></li>
+          <li style="font-size:.84rem;line-height:1.9;margin-top:6px">
+            سعد محمد سعد خميس — 24030352<br>
+            محمد محمود محرم — 24030353
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <%= new Date().getFullYear() %> سوق الحيوانات — كل الحقوق محفوظة</span>
+      <div class="footer-pay">
+        <span>فودافون كاش</span>
+        <span>إنستا باي</span>
+        <span>دفع آمن عبر الوسيط</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

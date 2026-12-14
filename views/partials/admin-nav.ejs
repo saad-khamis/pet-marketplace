@@ -1,0 +1,23 @@
+<aside class="dash-nav">
+  <div class="who">
+    <span class="avatar lg" style="background:linear-gradient(135deg,#0F172A,#334155)">⚙</span>
+    <div><b>لوحة الإدارة</b><small><%= user.full_name.split(' ')[0] %></small></div>
+  </div>
+  <ul>
+    <li><a href="/admin" class="<%= tab === 'home' ? 'active' : '' %>">📊 نظرة عامة</a></li>
+    <li>
+      <a href="/admin/listings" class="<%= tab === 'listings' ? 'active' : '' %>">
+        📋 مراجعة الإعلانات
+        <% if (stats && stats.pending > 0) { %><span class="n"><%= stats.pending %></span><% } %>
+      </a>
+    </li>
+    <li>
+      <a href="/admin/verifications" class="<%= tab === 'verifs' ? 'active' : '' %>">
+        🪪 توثيق البائعين
+        <% if (stats && stats.verifs > 0) { %><span class="n"><%= stats.verifs %></span><% } %>
+      </a>
+    </li>
+    <li><a href="/admin/users" class="<%= tab === 'users' ? 'active' : '' %>">👥 المستخدمين</a></li>
+    <li><a href="/" class="">🏠 الموقع</a></li>
+  </ul>
+</aside>

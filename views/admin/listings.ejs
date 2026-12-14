@@ -1,0 +1,125 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/admin-nav', { tab: tab, stats: stats }) %>
+
+    <div>
+      <h1 class="mb-1">إدارة الإعلانات</h1>
+      <p class="text-muted mb-3">وافق، ارفض، اسحب من الموقع، أو احذف نهائياً.</p>
+
+      <div class="row mb-3" style="gap:8px;flex-wrap:wrap">
+        <% const tabs = [['pending','⏳ تحت المراجعة'],['approved','✅ منشورة'],
+                         ['rejected','❌ مرفوضة'],['sold','💰 مباعة']]; %>
+        <% tabs.forEach(([k, label]) => { %>
+          <a href="/admin/listings?status=<%= k %>"
+             class="btn <%= status === k ? 'btn-primary' : 'btn-outline' %> btn-sm">
+            <%= label %><% if (k === 'pending' && stats.pending > 0) { %> (<%= stats.pending %>)<% } %>
+          </a>
+        <% }) %>
+      </div>
+
+      <% if (items.length) { %>
+        <div class="card">
+          <div class="card-head"><h3><%= items.length %> إعلان</h3></div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>الإعلان</th><th>البائع</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th>الإجراءات</th></tr>
+              </thead>
+              <tbody>
+                <% items.forEach(l => { %>
+                  <tr>
+                    <td>
+                      <div class="tbl-item">
+                        <% if (l.photo_url) { %><img src="<%= l.photo_url %>" class="tbl-thumb" alt=""><% } else { %>
+                          <div class="tbl-thumb" style="background:var(--line-2);display:grid;place-items:center"><%= l.cat_icon %></div>
+                        <% } %>
+                        <div>
+                          <b><%= l.title %></b>
+                          <small><%= l.cat_ar %><%= l.breed_ar ? ' · ' + l.breed_ar : '' %> · 📍 <%= l.governorate || '—' %></small>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-sm"><%= l.shop_name %></td>
+                    <td><b style="color:var(--brand)"><%= Number(l.price).toLocaleString('en-US') %> ج.م</b></td>
+                    <td>
+                      <% if (l.status === 'approved' && l.is_active) { %><span class="badge badge-ok">منشور</span>
+                      <% } else if (l.status === 'approved') { %><span class="badge badge-muted">مخفي</span>
+                      <% } else if (l.status === 'pending') { %><span class="badge badge-warn">مستني</span>
+                      <% } else if (l.status === 'rejected') { %><span class="badge badge-err">مرفوض</span>
+                      <% } else { %><span class="badge badge-info">مباع</span><% } %>
+                    </td>
+                    <td class="text-muted text-sm"><%= new Date(l.created_at).toLocaleDateString('ar-EG') %></td>
+                    <td>
+                      <div class="tbl-actions" style="flex-wrap:wrap;gap:5px">
+                        <a href="/admin/listings/<%= l.id %>" class="btn btn-outline btn-sm">👁 راجع</a>
+
+                        <% if (l.status === 'pending') { %>
+                          <form action="/admin/listings/<%= l.id %>" method="POST" style="display:inline">
+                            <input type="hidden" name="action" value="approve">
+                            <input type="hidden" name="back" value="/admin/listings?status=<%= status %>">
+                            <button class="btn btn-success btn-sm">✓ وافق</button>
+                          </form>
+                          <button class="btn btn-danger btn-sm"
+                                  onclick="askReason('reject', <%= l.id %>, 'سبب رفض الإعلان:')">✕ ارفض</button>
+
+                        <% } else if (l.status === 'approved') { %>
+                          <form action="/admin/listings/<%= l.id %>" method="POST" style="display:inline">
+                            <input type="hidden" name="action" value="<%= l.is_active ? 'hide' : 'show' %>">
+                            <input type="hidden" name="back" value="/admin/listings?status=<%= status %>">
+                            <button class="btn btn-ghost btn-sm"><%= l.is_active ? '🙈 إخفاء' : '👁 إظهار' %></button>
+                          </form>
+                          <button class="btn btn-outline btn-sm"
+                                  onclick="askReason('unpublish', <%= l.id %>, 'سبب سحب الإعلان من الموقع:')">↩ اسحب</button>
+                        <% } %>
+
+                        <form action="/admin/listings/<%= l.id %>" method="POST" style="display:inline"
+                              onsubmit="return confirm('حذف نهائي للإعلان:\n\n<%= l.title.replace(/'/g, "") %>\n\nالصور هتتمسح كمان ومش هينفع ترجّعه. متأكد؟')">
+                          <input type="hidden" name="action" value="delete">
+                          <button class="btn btn-danger btn-sm">🗑 حذف</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                  <% if (l.rejection_reason) { %>
+                    <tr><td colspan="6" style="background:var(--err-bg);font-size:.82rem;color:#991B1B;padding:8px 15px">
+                      ملاحظة للبائع: <%= l.rejection_reason %>
+                    </td></tr>
+                  <% } %>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="card empty">
+          <div class="ico">📭</div>
+          <h3>مفيش إعلانات في القسم ده</h3>
+          <p>جرّب تشوف قسم تاني من الأزرار فوق.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- reason prompt -->
+<form id="reasonForm" method="POST" style="display:none">
+  <input type="hidden" name="action" id="reasonAction">
+  <input type="hidden" name="reason" id="reasonText">
+  <input type="hidden" name="back" value="/admin/listings?status=<%= status %>">
+</form>
+
+<script>
+  function askReason(action, id, label) {
+    const reason = prompt(label);
+    if (reason === null) return;
+    const f = document.getElementById('reasonForm');
+    f.action = '/admin/listings/' + id;
+    document.getElementById('reasonAction').value = action;
+    document.getElementById('reasonText').value = reason.trim();
+    f.submit();
+  }
+</script>
+
+<%- include('../partials/footer') %>

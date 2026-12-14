@@ -1,0 +1,190 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="auth-wrap wide">
+
+    <div class="auth-head">
+      <div class="ico">🐾</div>
+      <h1>إنشاء حساب جديد</h1>
+      <p>سجّل دلوقتي وابدأ تشتري أو تبيع الحيوانات الأليفة بأمان</p>
+    </div>
+
+    <form action="/register" method="POST" class="card card-pad" id="regForm" novalidate>
+
+      <!-- Role selector -->
+      <div class="field">
+        <label class="label">أنت عايز تعمل إيه على الموقع؟ <span class="req">*</span></label>
+        <div class="radio-cards">
+          <div class="radio-card">
+            <input type="radio" name="role" id="roleBuyer" value="buyer"
+                   <%= (old.role !== 'seller') ? 'checked' : '' %>>
+            <label for="roleBuyer">
+              <span class="ico">🛒</span>
+              <b>عميل — عايز أشتري</b>
+              <small>اتصفح الإعلانات، كلّم البائعين، واشتري بأمان</small>
+            </label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="role" id="roleSeller" value="seller"
+                   <%= (old.role === 'seller') ? 'checked' : '' %>>
+            <label for="roleSeller">
+              <span class="ico">🏪</span>
+              <b>بائع — عايز أبيع</b>
+              <small>انشر إعلاناتك ووصل لآلاف المشترين</small>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Full name — as on national ID -->
+      <div class="field">
+        <label class="label" for="full_name">الاسم الكامل كما في البطاقة <span class="req">*</span></label>
+        <input type="text" class="input <%= errors.full_name ? 'err' : '' %>" id="full_name" name="full_name"
+               value="<%= old.full_name || '' %>" placeholder="مثال: سعد محمد سعد خميس" autocomplete="name">
+        <% if (errors.full_name) { %><div class="field-err"><%= errors.full_name %></div><% } %>
+        <div class="hint">لازم الاسم رباعي بالظبط زي ما هو مكتوب في بطاقتك الشخصية — ده بيستخدم في التوثيق.</div>
+      </div>
+
+      <!-- National ID -->
+      <div class="field">
+        <label class="label" for="national_id">الرقم القومي <span class="req">*</span></label>
+        <input type="text" class="input <%= errors.national_id ? 'err' : '' %>" id="national_id" name="national_id"
+               value="<%= old.national_id || '' %>" placeholder="١٤ رقم" inputmode="numeric" maxlength="14">
+        <% if (errors.national_id) { %><div class="field-err"><%= errors.national_id %></div><% } %>
+        <div class="hint">🔒 رقمك القومي سري تماماً ومش بيظهر لأي حد على الموقع — بنستخدمه بس علشان أمان المنصة.</div>
+      </div>
+
+      <!-- Shop name — SELLERS ONLY -->
+      <div class="field hidden" id="shopField">
+        <label class="label" for="shop_name">اسم المحل / اسم الشهرة <span class="req">*</span></label>
+        <input type="text" class="input <%= errors.shop_name ? 'err' : '' %>" id="shop_name" name="shop_name"
+               value="<%= old.shop_name || '' %>" placeholder="مثال: بيت الحيوانات — كوم حمادة">
+        <% if (errors.shop_name) { %><div class="field-err"><%= errors.shop_name %></div><% } %>
+        <div class="hint">ده الاسم اللي هيشوفه المشترين على إعلاناتك. اسمك الحقيقي مش هيظهر لحد.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="governorate">المحافظة <span class="req">*</span></label>
+          <select class="select <%= errors.governorate ? 'err' : '' %>" id="governorate" name="governorate">
+            <option value="">اختار المحافظة</option>
+            <% governorates.forEach(g => { %>
+              <option value="<%= g %>" <%= old.governorate === g ? 'selected' : '' %>><%= g %></option>
+            <% }) %>
+          </select>
+          <% if (errors.governorate) { %><div class="field-err"><%= errors.governorate %></div><% } %>
+        </div>
+
+        <div class="field">
+          <label class="label" for="phone">رقم الموبايل</label>
+          <input type="tel" class="input <%= errors.phone ? 'err' : '' %>" id="phone" name="phone"
+                 value="<%= old.phone || '' %>" placeholder="01xxxxxxxxx" inputmode="tel" maxlength="11">
+          <% if (errors.phone) { %><div class="field-err"><%= errors.phone %></div><% } %>
+          <div class="hint">مش هيظهر لحد — للتواصل وقت التسليم بس.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label class="label" for="email">البريد الإلكتروني <span class="req">*</span></label>
+        <input type="email" class="input <%= errors.email ? 'err' : '' %>" id="email" name="email"
+               value="<%= old.email || '' %>" placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right">
+        <% if (errors.email) { %><div class="field-err"><%= errors.email %></div><% } %>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="password">كلمة المرور <span class="req">*</span></label>
+          <input type="password" class="input <%= errors.password ? 'err' : '' %>" id="password" name="password"
+                 placeholder="٨ حروف على الأقل" autocomplete="new-password">
+          <% if (errors.password) { %><div class="field-err"><%= errors.password %></div><% } %>
+        </div>
+        <div class="field">
+          <label class="label" for="password2">تأكيد كلمة المرور <span class="req">*</span></label>
+          <input type="password" class="input <%= errors.password2 ? 'err' : '' %>" id="password2" name="password2"
+                 placeholder="اكتبها تاني" autocomplete="new-password">
+          <% if (errors.password2) { %><div class="field-err"><%= errors.password2 %></div><% } %>
+        </div>
+      </div>
+
+      <!-- Terms — validated on the server too -->
+      <div class="field" id="termsField">
+        <label class="check" style="<%= errors.terms ? 'color:var(--err)' : '' %>">
+          <input type="checkbox" name="terms" id="terms" value="1" <%= old.terms ? 'checked' : '' %>>
+          <span>أوافق على <a href="/terms" target="_blank" style="color:var(--brand);font-weight:700">شروط الاستخدام</a> و<a href="/privacy" target="_blank" style="color:var(--brand);font-weight:700">سياسة الخصوصية</a> الخاصة بالموقع</span>
+        </label>
+        <% if (errors.terms) { %><div class="field-err"><%= errors.terms %></div><% } %>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">إنشاء الحساب</button>
+
+      <div class="notice notice-info mt-3 mb-0" id="sellerNote" style="display:none">
+        <span class="ico">🪪</span>
+        <span>بعد التسجيل هنطلب منك ترفع صورة البطاقة (وش وضهر) علشان نوثّق حسابك. مش هتقدر تنشر إعلانات قبل التوثيق.</span>
+      </div>
+    </form>
+
+    <p class="auth-foot">عندك حساب بالفعل؟ <a href="/login">سجّل دخولك</a></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const buyer  = document.getElementById('roleBuyer');
+    const seller = document.getElementById('roleSeller');
+    const shopF  = document.getElementById('shopField');
+    const shopI  = document.getElementById('shop_name');
+    const note   = document.getElementById('sellerNote');
+
+    function sync() {
+      const isSeller = seller.checked;
+      shopF.classList.toggle('hidden', !isSeller);
+      note.style.display = isSeller ? 'flex' : 'none';
+      if (!isSeller) shopI.value = '';
+    }
+    buyer.addEventListener('change', sync);
+    seller.addEventListener('change', sync);
+    sync();
+
+    // National ID: digits only
+    document.getElementById('national_id').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 14);
+    });
+    const ph = document.getElementById('phone');
+    if (ph) ph.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 11);
+    });
+
+    // Terms: stop the submit early and point at the box (the server checks too)
+    const form  = document.getElementById('regForm');
+    const terms = document.getElementById('terms');
+    const tField = document.getElementById('termsField');
+
+    terms.addEventListener('change', function () {
+      if (this.checked) {
+        tField.querySelector('.field-err')?.remove();
+        tField.querySelector('.check').style.color = '';
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      if (!terms.checked) {
+        e.preventDefault();
+        tField.querySelector('.check').style.color = 'var(--err)';
+        if (!tField.querySelector('.field-err')) {
+          const d = document.createElement('div');
+          d.className = 'field-err';
+          d.textContent = 'لازم توافق على شروط الاستخدام وسياسة الخصوصية علشان تكمّل';
+          tField.appendChild(d);
+        }
+        tField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        terms.focus();
+      }
+    });
+  })();
+</script>
+
+<%- include('../partials/footer') %>

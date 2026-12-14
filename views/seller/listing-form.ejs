@@ -1,0 +1,233 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/seller-nav', { tab: 'new' }) %>
+
+    <div>
+      <h1 class="mb-1">أضف إعلان جديد</h1>
+      <p class="text-muted mb-3">املأ البيانات دي بدقة — كل إعلان بيتراجع من الإدارة قبل ما ينشر.</p>
+
+      <form action="/seller/listings/new" method="POST" enctype="multipart/form-data" class="card card-pad" id="listingForm">
+
+        <!-- ===== Category & breed ===== -->
+        <h3 class="mb-2">١. نوع الحيوان</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="category_id">القسم <span class="req">*</span></label>
+            <select class="select <%= errors.category_id ? 'err' : '' %>" id="category_id" name="category_id" required>
+              <option value="">اختار القسم</option>
+              <% categories.forEach(c => { %>
+                <option value="<%= c.id %>" <%= String(old.category_id) === String(c.id) ? 'selected' : '' %>>
+                  <%= c.icon %> <%= c.name_ar %>
+                </option>
+              <% }) %>
+            </select>
+            <% if (errors.category_id) { %><div class="field-err"><%= errors.category_id %></div><% } %>
+          </div>
+
+          <div class="field">
+            <label class="label" for="breed_id">السلالة</label>
+            <select class="select" id="breed_id" name="breed_id">
+              <option value="">اختار القسم الأول</option>
+            </select>
+            <div class="hint">لو سلالتك مش في القائمة، سيبها فاضية واكتبها في الوصف.</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== Basic info ===== -->
+        <h3 class="mb-2">٢. بيانات الإعلان</h3>
+        <div class="field">
+          <label class="label" for="title">عنوان الإعلان <span class="req">*</span></label>
+          <input type="text" class="input <%= errors.title ? 'err' : '' %>" id="title" name="title"
+                 value="<%= old.title || '' %>" maxlength="200"
+                 placeholder="مثال: جرو جيرمن شيبرد عمره ٣ شهور متطعّم بالكامل" required>
+          <% if (errors.title) { %><div class="field-err"><%= errors.title %></div><% } %>
+          <div class="hint">اكتب عنوان واضح يوصف الحيوان — ده أول حاجة المشتري هيشوفها.</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="description">الوصف</label>
+          <textarea class="textarea" id="description" name="description" maxlength="2000"
+                    placeholder="اتكلم عن طباع الحيوان، أكله، تعامله مع الأطفال، سبب البيع..."><%= old.description || '' %></textarea>
+        </div>
+
+        <div class="field">
+          <label class="label" for="price">السعر بالجنيه المصري <span class="req">*</span></label>
+          <input type="number" class="input <%= errors.price ? 'err' : '' %>" id="price" name="price"
+                 value="<%= old.price || '' %>" min="1" step="1" placeholder="مثال: 3500" required
+                 style="max-width:260px">
+          <% if (errors.price) { %><div class="field-err"><%= errors.price %></div><% } %>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== Animal details ===== -->
+        <h3 class="mb-2">٣. تفاصيل الحيوان</h3>
+        <div class="field">
+          <label class="label">السن <span class="req">*</span></label>
+          <div class="row" style="gap:14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:140px">
+              <select class="select" name="age_years">
+                <% for (let y = 0; y <= 30; y++) { %>
+                  <option value="<%= y %>" <%= String(old.age_years) === String(y) ? 'selected' : '' %>>
+                    <%= y %> <%= y === 1 ? 'سنة' : y === 2 ? 'سنتين' : 'سنين' %>
+                  </option>
+                <% } %>
+              </select>
+            </div>
+            <div style="flex:1;min-width:140px">
+              <select class="select" name="age_months">
+                <% for (let m = 0; m <= 11; m++) { %>
+                  <option value="<%= m %>" <%= String(old.age_months) === String(m) ? 'selected' : '' %>>
+                    <%= m %> <%= m === 1 ? 'شهر' : 'شهور' %>
+                  </option>
+                <% } %>
+              </select>
+            </div>
+          </div>
+          <% if (errors.age) { %><div class="field-err"><%= errors.age %></div><% } %>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="gender">النوع</label>
+            <select class="select" id="gender" name="gender">
+              <option value="unknown" <%= old.gender === 'unknown' ? 'selected' : '' %>>غير محدد</option>
+              <option value="male"    <%= old.gender === 'male'    ? 'selected' : '' %>>♂ ذكر</option>
+              <option value="female"  <%= old.gender === 'female'  ? 'selected' : '' %>>♀ أنثى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">التطعيمات</label>
+            <label class="check" style="padding-top:10px">
+              <input type="checkbox" name="vaccinated" value="1" <%= old.vaccinated === '1' ? 'checked' : '' %>>
+              <span>الحيوان متطعّم بالكامل 💉</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="medical_notes">التاريخ الطبي (اختياري)</label>
+          <textarea class="textarea" id="medical_notes" name="medical_notes" maxlength="500" style="min-height:80px"
+                    placeholder="أي أمراض سابقة، عمليات، أدوية بياخدها..."><%= old.medical_notes || '' %></textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== Location ===== -->
+        <h3 class="mb-2">٤. مكان الحيوان</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="governorate">المحافظة <span class="req">*</span></label>
+            <select class="select <%= errors.governorate ? 'err' : '' %>" id="governorate" name="governorate" required>
+              <option value="">اختار المحافظة</option>
+              <% governorates.forEach(g => { %>
+                <option value="<%= g %>" <%= old.governorate === g ? 'selected' : '' %>><%= g %></option>
+              <% }) %>
+            </select>
+            <% if (errors.governorate) { %><div class="field-err"><%= errors.governorate %></div><% } %>
+          </div>
+          <div class="field">
+            <label class="label" for="city">المركز / المدينة</label>
+            <input type="text" class="input" id="city" name="city" value="<%= old.city || '' %>"
+                   placeholder="مثال: كوم حمادة" maxlength="80">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== Photos ===== -->
+        <h3 class="mb-2">٥. صور الحيوان <span class="req">*</span></h3>
+        <label class="upload" for="photos" id="uploadBox">
+          <div class="ico">📷</div>
+          <b>اضغط هنا علشان ترفع الصور</b>
+          <small>من ٣ لـ ٥ صور واضحة · JPG أو PNG · أقصى حجم ٥ ميجا للصورة</small>
+          <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+        </label>
+        <% if (errors.photos) { %><div class="field-err"><%= errors.photos %></div><% } %>
+        <div class="preview-grid" id="previewGrid"></div>
+        <div class="hint" id="photoCount">لسه مفيش صور متحددة</div>
+
+        <div class="notice notice-info mt-3">
+          <span class="ico">⏳</span>
+          <span>بعد ما تنشر، إعلانك هيروح للمراجعة. بنرد خلال <b>٣٠ دقيقة لـ ٣ ساعات</b>، وهتلاقي إشعار أول ما نخلص.</span>
+        </div>
+
+        <div class="notice notice-warn">
+          <span class="ico">⚠️</span>
+          <span>ممنوع تنشر نفس الحيوان في أكتر من إعلان. لو اتكرر، الحساب ممكن يتوقف نهائياً.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-3">نشر الإعلان للمراجعة</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Breeds grouped by category ----
+  const BREEDS = <%- JSON.stringify(breedsByCat) %>;
+  const oldBreed = "<%= old.breed_id || '' %>";
+
+  const catSel   = document.getElementById('category_id');
+  const breedSel = document.getElementById('breed_id');
+
+  function fillBreeds() {
+    const list = BREEDS[catSel.value] || [];
+    breedSel.innerHTML = '<option value="">' +
+      (catSel.value ? (list.length ? 'اختار السلالة' : 'مفيش سلالات للقسم ده') : 'اختار القسم الأول') +
+      '</option>';
+    list.forEach(b => {
+      const o = document.createElement('option');
+      o.value = b.id;
+      o.textContent = b.name_ar;
+      if (String(b.id) === oldBreed) o.selected = true;
+      breedSel.appendChild(o);
+    });
+  }
+  catSel.addEventListener('change', fillBreeds);
+  fillBreeds();
+
+  // ---- Photo preview ----
+  const input   = document.getElementById('photos');
+  const grid    = document.getElementById('previewGrid');
+  const counter = document.getElementById('photoCount');
+
+  input.addEventListener('change', function () {
+    grid.innerHTML = '';
+    const files = Array.from(this.files);
+
+    if (files.length > 5) {
+      alert('أقصى عدد صور هو ٥. هياخد أول ٥ صور بس.');
+    }
+    files.slice(0, 5).forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'preview-item';
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      img.onload = () => URL.revokeObjectURL(img.src);
+      div.appendChild(img);
+      grid.appendChild(div);
+    });
+
+    const n = Math.min(files.length, 5);
+    counter.textContent = n === 0 ? 'لسه مفيش صور متحددة'
+      : n < 3 ? `اخترت ${n} صور — محتاج ${3 - n} كمان على الأقل`
+      : `✓ اخترت ${n} صور`;
+    counter.style.color = n >= 3 ? 'var(--ok)' : 'var(--err)';
+  });
+
+  // ---- Client-side guard ----
+  document.getElementById('listingForm').addEventListener('submit', function (e) {
+    if (input.files.length < 3) {
+      e.preventDefault();
+      alert('لازم ترفع ٣ صور على الأقل للحيوان.');
+      input.focus();
+    }
+  });
+</script>
+
+<%- include('../partials/footer') %>

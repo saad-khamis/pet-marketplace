@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="dash-layout">
+    <%- include('../partials/admin-nav', { tab: tab, stats: stats }) %>
+
+    <div>
+      <h1 class="mb-1">توثيق البائعين</h1>
+      <p class="text-muted mb-3">راجع صور البطاقة وتأكد إن الاسم مطابق للاسم المسجّل.</p>
+
+      <% if (items.length) { %>
+        <div class="stack" style="gap:20px">
+          <% items.forEach(u => { %>
+            <div class="card">
+              <div class="card-head">
+                <div class="row">
+                  <span class="avatar"><%= (u.shop_name || 'ب').charAt(0) %></span>
+                  <div>
+                    <b><%= u.shop_name %></b>
+                    <div class="text-xs text-muted"><%= u.email %> · <%= u.governorate || '—' %></div>
+                  </div>
+                </div>
+                <span class="badge badge-warn">مستني المراجعة</span>
+              </div>
+
+              <div class="card-body">
+                <div class="notice notice-info">
+                  <span class="ico">🪪</span>
+                  <span>الاسم المسجّل على الموقع: <b><%= u.full_name %></b> — لازم يطابق الاسم اللي في البطاقة بالظبط.</span>
+                </div>
+
+                <div class="grid-2 mb-3">
+                  <div>
+                    <div class="label">وش البطاقة</div>
+                    <a href="<%= u.id_photo_front %>" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
+                      <img src="<%= u.id_photo_front %>" alt="وش البطاقة">
+                    </a>
+                  </div>
+                  <div>
+                    <div class="label">ضهر البطاقة</div>
+                    <a href="<%= u.id_photo_back %>" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
+                      <img src="<%= u.id_photo_back %>" alt="ضهر البطاقة">
+                    </a>
+                  </div>
+                </div>
+
+                <div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-start">
+                  <form action="/admin/verifications/<%= u.id %>" method="POST">
+                    <input type="hidden" name="action" value="approve">
+                    <button class="btn btn-success">✅ وثّق الحساب</button>
+                  </form>
+
+                  <form action="/admin/verifications/<%= u.id %>" method="POST" class="row" style="gap:8px;flex:1;min-width:280px">
+                    <input type="hidden" name="action" value="reject">
+                    <input type="text" class="input" name="reason" placeholder="سبب الرفض (مثال: الصورة مش واضحة)">
+                    <button class="btn btn-danger">❌ ارفض</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="card empty">
+          <div class="ico">✅</div>
+          <h3>مفيش طلبات توثيق مستنية</h3>
+          <p>كل البائعين اتراجعوا.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,54 @@
+<%
+  const ageParts = [];
+  if (item.age_years > 0) ageParts.push(item.age_years + ' ' + (item.age_years === 1 ? 'سنة' : item.age_years === 2 ? 'سنتين' : 'سنين'));
+  if (item.age_months > 0) ageParts.push(item.age_months + ' ' + (item.age_months === 1 ? 'شهر' : 'شهور'));
+  const ageText = ageParts.length ? ageParts.join(' و ') : 'غير محدد';
+  const genderText = item.gender === 'male' ? '♂ ذكر' : item.gender === 'female' ? '♀ أنثى' : '— غير محدد';
+%>
+<a href="/listing/<%= item.id %>" class="lcard">
+  <div class="lcard-img">
+    <% if (item.photo_url) { %>
+      <img src="<%= item.photo_url %>" alt="<%= item.title %>" loading="lazy">
+    <% } else { %>
+      <div class="ph"><%= item.cat_icon || '🐾' %></div>
+    <% } %>
+
+    <div class="lcard-badges">
+      <% if (item.status === 'sold') { %>
+        <span class="badge badge-dark">تم البيع</span>
+      <% } else if (item.vaccinated) { %>
+        <span class="badge badge-dark">💉 متطعّم</span>
+      <% } %>
+    </div>
+
+    <% if (typeof user !== 'undefined' && user && user.role !== 'admin') { %>
+      <button type="button"
+              class="lcard-fav <%= item.is_favorited ? 'on' : '' %>"
+              data-listing="<%= item.id %>"
+              onclick="toggleFav(event, this)"
+              aria-label="أضف للمفضلة">♥</button>
+    <% } %>
+  </div>
+
+  <div class="lcard-body">
+    <div class="lcard-title"><%= item.title %></div>
+
+    <div class="lcard-meta">
+      <% if (item.breed_ar) { %><span>🏷 <%= item.breed_ar %></span><% } %>
+      <span>🎂 <%= ageText %></span>
+      <span><%= genderText %></span>
+    </div>
+
+    <div class="lcard-price">
+      <%= Number(item.price).toLocaleString('en-US') %> <small>ج.م</small>
+    </div>
+
+    <div class="lcard-foot">
+      <span class="lcard-seller">
+        <span class="avatar"><%= (item.shop_name || 'ب').trim().charAt(0) %></span>
+        <b><%= item.shop_name || 'بائع' %></b>
+      </span>
+      <span>📍 <%= item.governorate || 'مصر' %></span>
+    </div>
+  </div>
+</a>

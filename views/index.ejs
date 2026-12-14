@@ -1,0 +1,129 @@
+<%- include('partials/header') %>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/misc/hero.jpg" alt="">
+    </div>
+    <div class="hero-inner">
+      <h1>لاقي حيوانك الأليف المثالي</h1>
+      <p>آلاف الإعلانات من بائعين موثّقين في كل محافظات مصر. فلوسك محفوظة عندنا لحد ما تستلم حيوانك بالسلامة.</p>
+      <form class="hero-search" action="/browse" method="GET">
+        <input type="text" name="q" placeholder="اكتب نوع الحيوان أو السلالة...">
+        <button type="submit">دوّر</button>
+      </form>
+      <div class="hero-tags">
+        <span style="color:rgba(255,255,255,.75);font-size:.82rem;align-self:center">الأكثر بحثاً:</span>
+        <a href="/browse?q=جيرمن">جيرمن شيبرد</a>
+        <a href="/browse?q=شيرازي">قط شيرازي</a>
+        <a href="/browse?q=ببغاء">ببغاء</a>
+        <a href="/browse?q=هاسكي">هاسكي</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <span class="ico">🛡️</span>
+      <div><b>دفع آمن بالوسيط</b><small>فلوسك عندنا لحد الاستلام</small></div>
+    </div>
+    <div class="trust-item">
+      <span class="ico">🪪</span>
+      <div><b>بائعين موثّقين</b><small>بالبطاقة القومية</small></div>
+    </div>
+    <div class="trust-item">
+      <span class="ico">✅</span>
+      <div><b>مراجعة كل إعلان</b><small>قبل النشر بالظبط</small></div>
+    </div>
+    <div class="trust-item">
+      <span class="ico">💬</span>
+      <div><b>تفاوض داخل الموقع</b><small>من غير أرقام تليفونات</small></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-head">
+      <h2>اتصفح حسب القسم</h2>
+      <a href="/browse" class="link-more">شوف الكل ←</a>
+    </div>
+    <div class="cat-grid">
+      <% categories.forEach(c => { %>
+        <a href="/browse?category=<%= c.id %>" class="cat-card">
+          <img src="<%= c.image %>" alt="<%= c.name_ar %>" loading="lazy">
+          <div class="cat-info">
+            <span class="cat-emoji"><%= c.icon %></span>
+            <span class="cat-name"><%= c.name_ar %></span>
+            <span class="cat-count"><%= c.listing_count || 0 %> إعلان</span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- LATEST LISTINGS -->
+  <section class="section">
+    <div class="section-head">
+      <h2>أحدث الإعلانات</h2>
+      <a href="/browse?sort=newest" class="link-more">شوف الكل ←</a>
+    </div>
+    <% if (latest && latest.length) { %>
+      <div class="listing-grid">
+        <% latest.forEach(item => { %>
+          <%- include('partials/listing-card', { item: item, user: user }) %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="card empty">
+        <div class="ico">🐾</div>
+        <h3>لسه مفيش إعلانات</h3>
+        <p>كن أول واحد يضيف إعلان على الموقع!</p>
+        <a href="/register" class="btn btn-primary">ابدأ البيع دلوقتي</a>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="section-head"><h2>إزاي الموقع شغال؟</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">١</div>
+        <h3>اتصفح واختار</h3>
+        <p>دوّر على الحيوان اللي نفسك فيه من بين آلاف الإعلانات، وفلتر بالسلالة والسعر والمحافظة.</p>
+      </div>
+      <div class="step">
+        <div class="num">٢</div>
+        <h3>اتفاوض مع البائع</h3>
+        <p>كلّم البائع من جوه الموقع وابعتله عرض سعر. هو يقبل أو يرفض أو يرجّعلك عرض تاني.</p>
+      </div>
+      <div class="step">
+        <div class="num">٣</div>
+        <h3>ادفع واستلم بأمان</h3>
+        <p>حوّل الفلوس للموقع، واستلم حيوانك. أول ما الطرفين يأكدوا، الفلوس توصل للبائع.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELL CTA -->
+  <% if (!user || user.role === 'buyer') { %>
+  <section class="section">
+    <div class="card" style="display:flex;align-items:center;gap:32px;padding:34px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h2 style="margin-bottom:10px">عندك حيوان عايز تبيعه؟</h2>
+        <p class="text-muted" style="margin-bottom:20px;line-height:1.8">
+          سجّل كبائع، وثّق هويتك بالبطاقة، وابدأ تنشر إعلاناتك. المراجعة بتاخد من ٣٠ دقيقة لـ ٣ ساعات بس.
+        </p>
+        <a href="<%= user ? '/become-seller' : '/register?role=seller' %>" class="btn btn-primary btn-lg">ابدأ البيع دلوقتي</a>
+      </div>
+      <div style="font-size:5.5rem;line-height:1">🏪</div>
+    </div>
+  </section>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

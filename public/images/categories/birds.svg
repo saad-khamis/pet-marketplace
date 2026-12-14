@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#67E8F9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)" rx="20"/>
+  <!-- Bird silhouettes -->
+  <g fill="rgba(255,255,255,0.12)">
+    <!-- Flying bird 1 -->
+    <path d="M200,180 Q230,140 280,150 Q300,155 290,170 L260,180 Q280,190 270,210 Q250,230 220,220 Q200,210 200,180 Z"/>
+    <path d="M280,150 Q320,120 370,130" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="3"/>
+    <path d="M200,180 Q160,150 120,160" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="3"/>
+    <!-- Flying bird 2 -->
+    <path d="M850,120 Q870,95 910,100 Q925,103 918,115 L895,122 Q910,128 904,145 Q892,160 870,155 Q855,148 850,120 Z"/>
+    <path d="M910,100 Q940,80 980,85" stroke="rgba(255,255,255,0.08)" fill="none" stroke-width="2.5"/>
+    <path d="M850,120 Q820,100 785,108" stroke="rgba(255,255,255,0.08)" fill="none" stroke-width="2.5"/>
+    <!-- Parrot on branch -->
+    <path d="M950,320 Q945,270 960,245 Q968,232 975,240 L978,225 Q982,210 990,218 L990,240 Q1000,235 1005,245 Q1015,260 1010,290 Q1012,310 1005,320 Z"/>
+    <line x1="920" y1="310" x2="1060" y2="310" stroke="rgba(255,255,255,0.1)" stroke-width="4"/>
+  </g>
+  <!-- Cloud decorations -->
+  <g fill="rgba(255,255,255,0.08)">
+    <ellipse cx="500" cy="80" rx="60" ry="25"/>
+    <ellipse cx="480" cy="70" rx="35" ry="20"/>
+    <ellipse cx="530" cy="72" rx="30" ry="18"/>
+    <ellipse cx="750" cy="60" rx="45" ry="18"/>
+    <ellipse cx="735" cy="52" rx="28" ry="14"/>
+  </g>
+  <!-- Feather -->
+  <g fill="rgba(255,255,255,0.06)" transform="translate(100,250) rotate(-30)">
+    <ellipse cx="40" cy="0" rx="40" ry="8"/>
+    <line x1="0" y1="0" x2="80" y2="0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white" opacity="0.95">🐦</text>
+  <text x="600" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="white" opacity="0.9">طيور</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="white" opacity="0.7">Birds</text>
+</svg>

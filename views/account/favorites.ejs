@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="wrap">
+  <h1 class="mb-1">♥ المفضلة</h1>
+  <p class="text-muted mb-3"><%= items.length %> إعلان محفوظ</p>
+  <% if (items.length) { %>
+    <div class="listing-grid">
+      <% items.forEach(item => { %><%- include('../partials/listing-card', { item: item, user: user }) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="card empty">
+      <div class="ico">♥</div>
+      <h3>مفيش حاجة في المفضلة</h3>
+      <p>اضغط على علامة القلب في أي إعلان علشان تحفظه هنا وترجعله بعدين.</p>
+      <a href="/browse" class="btn btn-primary">اتصفح الإعلانات</a>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

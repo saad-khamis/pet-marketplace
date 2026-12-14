@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'سوق الحيوانات' %> | سوق الحيوانات</title>
+  <meta name="description" content="أكبر سوق للحيوانات الأليفة في مصر — بيع واشترِ كلاب، قطط، طيور، أسماك وزواحف بأمان.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <span>🇪🇬 توصيل لكل محافظات مصر · الدفع عند الاستلام عبر الوسيط</span>
+    <nav class="topbar-links">
+      <a href="/how-it-works">إزاي الموقع شغال؟</a>
+      <a href="/safety">نصائح الأمان</a>
+      <a href="/contact">تواصل معانا</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <div class="brand-mark">🐾</div>
+      <div class="brand-text">
+        <b>سوق الحيوانات</b>
+        <span>Pet Marketplace</span>
+      </div>
+    </a>
+
+    <div class="nav-search">
+      <form action="/browse" method="GET">
+        <select name="category" aria-label="القسم">
+          <option value="">كل الأقسام</option>
+          <% (typeof navCategories !== 'undefined' ? navCategories : []).forEach(c => { %>
+            <option value="<%= c.id %>"><%= c.name_ar %></option>
+          <% }) %>
+        </select>
+        <input type="text" name="q" placeholder="دوّر على كلب، قطة، ببغاء..." value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
+        <button type="submit" aria-label="بحث">🔍</button>
+      </form>
+    </div>
+
+    <div class="nav-actions">
+      <% if (user) { %>
+        <a href="/favorites" class="nav-link" title="المفضلة">
+          <span class="ico">♥</span><span>المفضلة</span>
+        </a>
+        <a href="/messages" class="nav-link" title="الرسائل">
+          <span class="ico">💬</span><span>الرسائل</span>
+          <% if (typeof unreadCount !== 'undefined' && unreadCount > 0) { %>
+            <span class="nav-badge"><%= unreadCount %></span>
+          <% } %>
+        </a>
+
+        <% if (user.role === 'seller') { %>
+          <a href="/seller/listings/new" class="btn btn-primary btn-sm">+ أضف إعلان</a>
+        <% } else if (user.role === 'admin') { %>
+          <a href="/admin" class="btn btn-dark btn-sm">لوحة التحكم</a>
+        <% } %>
+
+        <div class="user-menu" id="userMenu">
+          <button class="user-trigger" onclick="document.getElementById('userMenu').classList.toggle('open')">
+            <span class="avatar"><%= (user.shop_name || user.full_name || '؟').trim().charAt(0) %></span>
+            <span><%= (user.shop_name || user.full_name.split(' ')[0]) %></span>
+            <span style="font-size:.65rem;opacity:.6">▾</span>
+          </button>
+          <div class="dropdown">
+            <div class="dropdown-head">
+              <b><%= user.shop_name || user.full_name %></b>
+              <small><%= user.email %></small>
+            </div>
+            <a href="/account">👤 حسابي</a>
+            <% if (user.role === 'seller') { %>
+              <a href="/seller">📋 إعلاناتي</a>
+              <a href="/seller/listings/new">➕ أضف إعلان جديد</a>
+              <a href="/seller/sales">💰 مبيعاتي</a>
+            <% } %>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin">⚙️ لوحة التحكم</a>
+              <a href="/admin/listings">📋 مراجعة الإعلانات</a>
+              <a href="/admin/verifications">🪪 توثيق البائعين</a>
+            <% } %>
+            <a href="/favorites">♥ المفضلة</a>
+            <% if (user.role === 'buyer') { %>
+              <hr>
+              <a href="/become-seller">🏪 ابدأ البيع على الموقع</a>
+            <% } %>
+            <hr>
+            <a href="/logout" class="danger">↩ تسجيل الخروج</a>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/login" class="nav-link">تسجيل الدخول</a>
+        <a href="/register" class="btn btn-primary btn-sm">إنشاء حساب</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<!-- Category strip -->
+<nav class="catbar">
+  <div class="wrap">
+    <a href="/browse" class="<%= (typeof activeCat === 'undefined' || !activeCat) && (typeof page !== 'undefined' && page === 'browse') ? 'active' : '' %>">كل الحيوانات</a>
+    <% (typeof navCategories !== 'undefined' ? navCategories : []).forEach(c => { %>
+      <a href="/browse?category=<%= c.id %>" class="<%= (typeof activeCat !== 'undefined' && String(activeCat) === String(c.id)) ? 'active' : '' %>">
+        <%= c.icon %> <%= c.name_ar %>
+      </a>
+    <% }) %>
+    <a href="/accessories">🎾 مستلزمات</a>
+    <a href="/how-it-works">❓ إزاي أشتري</a>
+  </div>
+</nav>
+
+<!-- Flash alerts -->
+<% if ((success && success.length) || (error && error.length)) { %>
+<div class="alerts" id="alerts">
+  <% (success || []).forEach(m => { %>
+    <div class="alert alert-success"><span>✓</span><span><%= m %></span><button class="x" onclick="this.parentElement.remove()">✕</button></div>
+  <% }) %>
+  <% (error || []).forEach(m => { %>
+    <div class="alert alert-error"><span>✕</span><span><%= m %></span><button class="x" onclick="this.parentElement.remove()">✕</button></div>
+  <% }) %>
+</div>
+<% } %>
+
+<main class="main">

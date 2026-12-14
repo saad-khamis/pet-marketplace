@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-head">
+      <div class="ico">🐾</div>
+      <h1>تسجيل الدخول</h1>
+      <p>أهلاً بيك تاني! سجّل دخولك وكمّل من حيث ما وقفت</p>
+    </div>
+
+    <form action="/login" method="POST" class="card card-pad">
+      <div class="field">
+        <label class="label" for="email">البريد الإلكتروني</label>
+        <input type="email" class="input <%= errors.email ? 'err' : '' %>" id="email" name="email"
+               value="<%= old.email || '' %>" placeholder="name@example.com" autocomplete="email"
+               dir="ltr" style="text-align:right">
+        <% if (errors.email) { %><div class="field-err"><%= errors.email %></div><% } %>
+      </div>
+
+      <div class="field">
+        <label class="label" for="password">كلمة المرور</label>
+        <input type="password" class="input <%= errors.password ? 'err' : '' %>" id="password" name="password"
+               placeholder="كلمة المرور" autocomplete="current-password">
+        <% if (errors.password) { %><div class="field-err"><%= errors.password %></div><% } %>
+      </div>
+
+      <div class="row-between mb-3">
+        <label class="check">
+          <input type="checkbox" name="remember" value="1">
+          <span>فكّرني</span>
+        </label>
+        <a href="/forgot" class="text-sm" style="color:var(--brand);font-weight:600">نسيت كلمة المرور؟</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">دخول</button>
+    </form>
+
+    <p class="auth-foot">لسه معندكش حساب؟ <a href="/register">سجّل دلوقتي</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

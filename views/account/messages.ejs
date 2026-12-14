@@ -1,0 +1,121 @@
+<%- include('../partials/header') %>
+
+<div class="wrap">
+  <h1 class="mb-3">💬 الرسائل</h1>
+
+  <% if (!list.length) { %>
+    <div class="card empty">
+      <div class="ico">💬</div>
+      <h3>مفيش محادثات لسه</h3>
+      <p>لما تتواصل مع بائع أو مشتري، المحادثة هتظهر هنا.</p>
+      <a href="/browse" class="btn btn-primary">اتصفح الإعلانات</a>
+    </div>
+  <% } else { %>
+    <div class="chat-layout">
+
+      <!-- Conversation list -->
+      <div class="chat-list">
+        <% list.forEach(c => {
+             const isBuyer = c.buyer_id === user.id;
+             const other = isBuyer ? (c.seller_shop || 'بائع') : (c.buyer_name ? c.buyer_name.split(' ')[0] : 'مشتري');
+        %>
+          <a href="/messages/<%= c.id %>" class="chat-list-item <%= convo && convo.id === c.id ? 'on' : '' %>">
+            <% if (c.photo_url) { %><img src="<%= c.photo_url %>" alt=""><% } else { %>
+              <div style="width:46px;height:46px;border-radius:8px;background:var(--line-2);display:grid;place-items:center;flex-shrink:0">🐾</div>
+            <% } %>
+            <div class="info">
+              <b><%= other %></b>
+              <small><%= c.title %></small>
+              <small style="color:var(--muted-2)"><%= c.last_body || 'ابدأ المحادثة' %></small>
+            </div>
+            <% if (c.unread > 0) { %><span class="nav-badge"><%= c.unread %></span><% } %>
+          </a>
+        <% }) %>
+      </div>
+
+      <!-- Active conversation -->
+      <div class="chat-main">
+        <% if (!convo) { %>
+          <div class="empty" style="margin:auto">
+            <div class="ico">👈</div>
+            <h3>اختار محادثة</h3>
+            <p>اختار محادثة من القائمة علشان تبدأ.</p>
+          </div>
+        <% } else {
+             const iAmBuyer = convo.buyer_id === user.id;
+             const otherName = iAmBuyer ? (convo.seller_shop || 'بائع') : (convo.buyer_name || 'مشتري');
+        %>
+          <div class="chat-head">
+            <% if (convo.photo_url) { %>
+              <img src="<%= convo.photo_url %>" style="width:44px;height:44px;border-radius:8px;object-fit:cover" alt="">
+            <% } %>
+            <div class="grow" style="min-width:0">
+              <b style="display:block"><%= otherName %></b>
+              <a href="/listing/<%= convo.listing_id %>" class="text-xs text-muted">
+                <%= convo.title %> · <%= Number(convo.price).toLocaleString('en-US') %> ج.م
+              </a>
+            </div>
+            <a href="/listing/<%= convo.listing_id %>" class="btn btn-outline btn-sm">الإعلان</a>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <% if (!msgs.length) { %>
+              <div class="center text-muted text-sm" style="margin:auto">
+                ابدأ المحادثة — اسأل عن الحيوان أو ابعت عرض سعر
+              </div>
+            <% } %>
+
+            <% msgs.forEach(m => {
+                 const mine = m.sender_id === user.id;
+            %>
+              <% if (m.is_offer) { %>
+                <div class="msg-offer" style="align-self:<%= mine ? 'flex-end' : 'flex-start' %>">
+                  <div class="text-xs text-muted mb-1"><%= mine ? 'عرضك' : 'عرض سعر' %></div>
+                  <div class="amt"><%= Number(m.offer_amount).toLocaleString('en-US') %> ج.م</div>
+
+                  <% if (m.offer_status === 'pending' && !mine) { %>
+                    <form action="/messages/<%= convo.id %>/offer" method="POST" class="row mt-2" style="gap:8px">
+                      <input type="hidden" name="message_id" value="<%= m.id %>">
+                      <button name="action" value="accepted" class="btn btn-success btn-sm">✓ اقبل</button>
+                      <button name="action" value="rejected" class="btn btn-outline btn-sm">✕ ارفض</button>
+                    </form>
+                  <% } else if (m.offer_status === 'accepted') { %>
+                    <span class="badge badge-ok mt-1">✓ العرض اتقبل</span>
+                  <% } else if (m.offer_status === 'rejected') { %>
+                    <span class="badge badge-err mt-1">✕ العرض اترفض</span>
+                  <% } else if (m.offer_status === 'pending' && mine) { %>
+                    <span class="badge badge-warn mt-1">⏳ مستني الرد</span>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <div class="msg <%= mine ? 'me' : 'them' %>">
+                  <%= m.body %>
+                  <time><%= new Date(m.created_at).toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }) %></time>
+                </div>
+              <% } %>
+            <% }) %>
+          </div>
+
+          <form action="/messages/<%= convo.id %>" method="POST" class="chat-input">
+            <input type="text" class="input" name="body" placeholder="اكتب رسالتك..." autocomplete="off" maxlength="2000" required>
+            <button type="submit" class="btn btn-primary">ارسل</button>
+          </form>
+
+          <% if (iAmBuyer) { %>
+            <form action="/messages/<%= convo.id %>" method="POST" class="chat-input" style="border-top:none;padding-top:0">
+              <input type="number" class="input" name="offer_amount" placeholder="ابعت عرض سعر (ج.م)" min="1" required>
+              <button type="submit" class="btn btn-accent">💰 ابعت عرض</button>
+            </form>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  const cb = document.getElementById('chatBody');
+  if (cb) cb.scrollTop = cb.scrollHeight;
+</script>
+
+<%- include('../partials/footer') %>

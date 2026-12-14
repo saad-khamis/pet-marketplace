@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7B2FBE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4A5FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)" rx="20"/>
+  <!-- Cat silhouettes -->
+  <g fill="rgba(255,255,255,0.12)">
+    <!-- Sitting cat -->
+    <path d="M150,320 Q140,260 160,220 Q170,200 180,210 L185,180 L175,140 Q170,125 185,130 L200,155 L220,140 Q235,130 232,148 L220,180 Q230,200 230,220 Q240,260 230,320 Z" transform="translate(40,0)"/>
+    <!-- Walking cat -->
+    <path d="M380,320 L380,280 Q370,240 390,220 L395,195 L388,165 Q384,150 398,155 L410,175 L425,162 Q438,152 436,168 L425,195 Q440,210 440,240 L460,230 L470,260 L445,270 L445,320 L425,320 L425,285 L400,320 Z"/>
+    <!-- Stretching cat -->
+    <path d="M800,320 L800,290 Q780,260 790,230 Q795,215 810,220 L820,200 L815,175 Q812,160 825,165 L835,185 L848,174 Q858,165 856,180 L845,200 Q855,220 870,240 L900,250 L920,240 L930,260 L905,270 L870,280 L870,320 L850,320 L850,290 L820,320 Z"/>
+  </g>
+  <!-- Yarn balls -->
+  <g fill="rgba(255,255,255,0.08)">
+    <circle cx="1020" cy="100" r="25"/><path d="M1005,90 Q1020,80 1035,90 Q1040,100 1030,108 Q1015,115 1008,105 Z" fill="rgba(255,255,255,0.05)"/>
+    <circle cx="1100" cy="280" r="18"/>
+    <circle cx="100" cy="320" r="20"/>
+  </g>
+  <!-- Fish toy decoration -->
+  <g fill="rgba(255,255,255,0.06)" transform="translate(950,200)">
+    <ellipse cx="30" cy="15" rx="30" ry="12"/>
+    <polygon points="60,15 80,0 80,30"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white" opacity="0.95">🐈</text>
+  <text x="600" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="white" opacity="0.9">قطط</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="white" opacity="0.7">Cats</text>
+</svg>

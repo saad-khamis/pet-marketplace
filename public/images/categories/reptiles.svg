@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2D6A4F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#95D5B2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)" rx="20"/>
+  <!-- Leaf decorations -->
+  <g fill="rgba(255,255,255,0.06)">
+    <ellipse cx="100" cy="100" rx="50" ry="18" transform="rotate(-30, 100, 100)"/>
+    <ellipse cx="80" cy="130" rx="40" ry="14" transform="rotate(-45, 80, 130)"/>
+    <ellipse cx="1100" cy="80" rx="50" ry="18" transform="rotate(20, 1100, 80)"/>
+    <ellipse cx="1120" cy="110" rx="40" ry="14" transform="rotate(40, 1120, 110)"/>
+    <ellipse cx="1050" cy="310" rx="45" ry="16" transform="rotate(-15, 1050, 310)"/>
+  </g>
+  <!-- Reptile silhouettes -->
+  <g fill="rgba(255,255,255,0.1)">
+    <!-- Gecko -->
+    <path d="M200,280 Q210,260 230,255 L260,250 Q280,248 290,255 L310,258 Q320,260 315,270 L290,275 L290,290 L280,280 L260,275 L250,290 L240,278 L220,275 L215,295 L205,282 Z"/>
+    <!-- Turtle -->
+    <ellipse cx="900" cy="280" rx="55" ry="35"/>
+    <ellipse cx="900" cy="275" rx="50" ry="25" fill="rgba(255,255,255,0.05)"/>
+    <circle cx="850" cy="268" r="8"/>
+    <ellipse cx="842" cy="268" rx="12" ry="6"/>
+    <ellipse cx="870" cy="305" rx="8" ry="12" transform="rotate(-20, 870, 305)"/>
+    <ellipse cx="930" cy="305" rx="8" ry="12" transform="rotate(20, 930, 305)"/>
+    <!-- Snake -->
+    <path d="M400,320 Q420,280 460,290 Q500,300 520,270 Q540,240 580,250 Q620,260 640,230 Q660,200 680,210" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="685" cy="208" r="5" fill="rgba(255,255,255,0.1)"/>
+  </g>
+  <!-- Scale pattern -->
+  <g fill="rgba(255,255,255,0.04)">
+    <circle cx="350" cy="100" r="8"/><circle cx="370" cy="100" r="8"/><circle cx="390" cy="100" r="8"/>
+    <circle cx="360" cy="118" r="8"/><circle cx="380" cy="118" r="8"/>
+    <circle cx="350" cy="136" r="8"/><circle cx="370" cy="136" r="8"/><circle cx="390" cy="136" r="8"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white" opacity="0.95">🦎</text>
+  <text x="600" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="white" opacity="0.9">زواحف</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="white" opacity="0.7">Reptiles</text>
+</svg>

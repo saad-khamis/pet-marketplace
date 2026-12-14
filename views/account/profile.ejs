@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<div class="wrap">
+  <div class="auth-wrap">
+    <div class="card card-pad">
+      <div class="center mb-3">
+        <span class="avatar xl" style="margin:0 auto 12px"><%= (user.shop_name || user.full_name).charAt(0) %></span>
+        <h1 style="font-size:1.4rem"><%= user.shop_name || user.full_name %></h1>
+        <p class="text-muted text-sm"><%= user.email %></p>
+      </div>
+      <div class="divider"></div>
+      <div class="spec-grid">
+        <div class="spec"><small>الاسم الكامل</small><b><%= user.full_name %></b></div>
+        <div class="spec"><small>نوع الحساب</small><b>
+          <%= user.role === 'admin' ? 'مدير' : user.role === 'seller' ? 'بائع' : 'عميل' %></b></div>
+        <% if (user.shop_name) { %>
+          <div class="spec"><small>اسم المحل</small><b><%= user.shop_name %></b></div>
+        <% } %>
+        <div class="spec"><small>المحافظة</small><b><%= user.governorate || '—' %></b></div>
+        <% if (user.role === 'seller') { %>
+          <div class="spec"><small>التوثيق</small><b>
+            <% if (user.verification_status === 'approved') { %><span style="color:var(--ok)">✓ موثّق</span>
+            <% } else if (user.verification_status === 'pending') { %><span style="color:var(--warn)">⏳ تحت المراجعة</span>
+            <% } else { %><span style="color:var(--err)">✕ غير موثّق</span><% } %>
+          </b></div>
+        <% } %>
+      </div>
+      <div class="notice notice-info mt-3 mb-0">
+        <span class="ico">🔒</span>
+        <span>رقمك القومي محفوظ ومشفّر عندنا ومش بيظهر لأي حد على الموقع.</span>
+      </div>
+      <div class="divider"></div>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <% if (user.role === 'seller') { %><a href="/seller" class="btn btn-primary">لوحة البائع</a><% } %>
+        <% if (user.role === 'buyer') { %><a href="/become-seller" class="btn btn-primary">ابدأ البيع</a><% } %>
+        <a href="/favorites" class="btn btn-outline">المفضلة</a>
+        <a href="/logout" class="btn btn-ghost" style="color:var(--err)">تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
