@@ -2,7 +2,6 @@
 -- Pet Marketplace — Database Schema
 -- Innovation University | Software & Web Development
 -- Saad Mohamed Saad Khamis (24030352)
--- Mohamed Mahmoud Moharram (24030353)
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS pet_marketplace
