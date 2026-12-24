@@ -118,7 +118,7 @@ const created = { emails: [], listingTitles: [] };
     check(has(home, 'لاقي حيوانك الأليف'), 'الهيرو ظاهر');
     check(count(home, 'class="cat-card"') === 5, 'خمس أقسام ظاهرة', `لقيت ${count(home, 'class="cat-card"')}`);
     check(count(home, 'class="lcard"') > 0, 'إعلانات ظاهرة على الرئيسية');
-    check(has(home, '24030352') && has(home, '24030353'), 'بيانات الفريق في الفوتر');
+    check(has(home, '24030352'), 'بيانات المطور في الفوتر');
     check(has(home, 'إزاي الموقع شغال'), 'قسم "إزاي الموقع شغال"');
 
     for (const [p, label] of [['/browse','تصفح'],['/login','دخول'],['/register','تسجيل'],
