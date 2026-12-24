@@ -32,14 +32,14 @@
                 <div class="grid-2 mb-3">
                   <div>
                     <div class="label">وش البطاقة</div>
-                    <a href="<%= u.id_photo_front %>" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
-                      <img src="<%= u.id_photo_front %>" alt="وش البطاقة">
+                    <a href="/admin/verifications/<%= u.id %>/photo/front" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
+                      <img src="/admin/verifications/<%= u.id %>/photo/front" alt="وش البطاقة">
                     </a>
                   </div>
                   <div>
                     <div class="label">ضهر البطاقة</div>
-                    <a href="<%= u.id_photo_back %>" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
-                      <img src="<%= u.id_photo_back %>" alt="ضهر البطاقة">
+                    <a href="/admin/verifications/<%= u.id %>/photo/back" target="_blank" class="preview-item" style="aspect-ratio:16/10;display:block">
+                      <img src="/admin/verifications/<%= u.id %>/photo/back" alt="ضهر البطاقة">
                     </a>
                   </div>
                 </div>
