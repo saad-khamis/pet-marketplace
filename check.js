@@ -50,7 +50,7 @@ const fail = (m, h) => { bad(m); if (h) hint(h); problems++; };
 
   // ---------- 3. Upload folders ----------
   console.log(`\n${B}3. فولدرات الرفع${X}`);
-  ['public/uploads/animals', 'public/uploads/ids', 'public/uploads/accessories'].forEach(d => {
+  ['public/uploads/animals', 'private/uploads/ids', 'public/uploads/accessories'].forEach(d => {
     const full = path.join(__dirname, d);
     if (!fs.existsSync(full)) { fs.mkdirSync(full, { recursive: true }); warn(`اتعمل: ${d}`); }
   });

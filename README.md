@@ -115,7 +115,9 @@ public/
   css/style.css     the whole design system, hand-written
   js/main.js        flash dismiss · favorites · dropdowns
   images/           category banners and demo listing photos
-  uploads/          runtime user uploads — gitignored, never published
+  uploads/          runtime listing photos — gitignored
+private/
+  uploads/ids/      national ID photos — outside public/, sent only through an admin route
 test/
   suite.js          end-to-end test suite
 setup-db.js         one-command database setup
