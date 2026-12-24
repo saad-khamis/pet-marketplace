@@ -67,6 +67,7 @@ router.get('/admin/listings',           isAdmin, ah(admin.listings));
 router.get('/admin/listings/:id',       isAdmin, ah(admin.reviewListing));
 router.post('/admin/listings/:id',      isAdmin, ah(admin.decideListing));
 router.get('/admin/verifications',      isAdmin, ah(admin.verifications));
+router.get('/admin/verifications/:id/photo/:side', isAdmin, ah(admin.verificationPhoto));
 router.post('/admin/verifications/:id', isAdmin, ah(admin.decideVerification));
 router.get('/admin/users',              isAdmin, ah(admin.users));
 router.post('/admin/users/:id/ban',     isAdmin, ah(admin.toggleBan));
