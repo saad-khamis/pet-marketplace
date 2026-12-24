@@ -1,8 +1,10 @@
+const path     = require('path');
 const Listing  = require('../models/Listing');
 const User     = require('../models/User');
 const AdminOps = require('../models/adminOps');
 const pool     = require('../config/database');
 const V        = require('../utils/validators');
+const { ID_DIR } = require('../middleware/upload');
 
 exports.dashboard = async (req, res, next) => {
   try {
@@ -106,6 +108,22 @@ exports.verifications = async (req, res, next) => {
   try {
     const [items, stats] = await Promise.all([User.pendingVerifications(), Listing.adminStats()]);
     res.render('admin/verifications', { title: 'توثيق البائعين', tab: 'verifs', items, stats });
+  } catch (err) { next(err); }
+};
+
+/** Send one ID photo. The route is admin-only, and the file sits outside public/. */
+exports.verificationPhoto = async (req, res, next) => {
+  try {
+    const column = { front: 'id_photo_front', back: 'id_photo_back' }[req.params.side];
+    const user = column && await User.findById(req.params.id);
+    const stored = user && user[column];
+    if (!stored) return res.status(404).render('404', { title: 'الصورة مش موجودة' });
+
+    res.set('Cache-Control', 'no-store');
+    // basename() also covers rows saved before the move, which hold a full /uploads/ids/ path.
+    res.sendFile(path.basename(stored), { root: ID_DIR }, err => {
+      if (err && !res.headersSent) res.status(404).render('404', { title: 'الصورة مش موجودة' });
+    });
   } catch (err) { next(err); }
 };
 

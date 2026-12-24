@@ -38,8 +38,8 @@ exports.submitVerify = async (req, res, next) => {
 
     await User.submitIdPhotos(
       req.session.user.id,
-      '/uploads/ids/' + front.filename,
-      '/uploads/ids/' + back.filename
+      front.filename,
+      back.filename
     );
 
     req.session.user.verification_status = 'pending';
