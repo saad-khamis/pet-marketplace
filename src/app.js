@@ -2,7 +2,6 @@
 // Pet Marketplace — Express application
 // Innovation University | Software & Web Development
 // Saad Mohamed Saad Khamis (24030352)
-// Mohamed Mahmoud Moharram (24030353)
 // ============================================================
 
 const express = require('express');
