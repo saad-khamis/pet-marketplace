@@ -2,7 +2,6 @@
 
 University web project — **Innovation University · Software & Web Development**
 - سعد محمد سعد خميس — 24030352
-- محمد محمود محرم — 24030353
 
 ## Stack
 Node.js (Express) · MySQL · EJS · vanilla CSS/JS. RTL Arabic throughout (Cairo font).

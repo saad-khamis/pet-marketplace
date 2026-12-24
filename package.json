@@ -18,7 +18,7 @@
     "mysql",
     "ejs"
   ],
-  "author": "Saad Mohamed Saad Khamis (24030352), Mohamed Mahmoud Moharram (24030353)",
+  "author": "Saad Mohamed Saad Khamis (24030352)",
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",

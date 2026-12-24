@@ -2,12 +2,7 @@
 
 **Course:** CF311 Web Application Development — Innovation University
 
-**Team**
-
-| Name | ID |
-|---|---|
-| Saad Mohamed Saad Khamis | 24030352 |
-| Mohamed Mahmoud Moharram | 24030353 |
+**Developer:** Saad Mohamed Saad Khamis (24030352)
 
 ---
 
